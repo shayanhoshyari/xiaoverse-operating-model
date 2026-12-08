@@ -1,0 +1,12 @@
+[submodule "tools/md-viewer"]
+	path = tools/md-viewer
+	url = https://github.com/shayanhoshyari/md-viewer.git
+[submodule "tools/google"]
+	path = tools/google
+	url = https://github.com/shayanhoshyari/google-agent-tool.git
+[submodule "tools/microsoft"]
+	path = tools/microsoft
+	url = https://github.com/shayanhoshyari/microsoft-agent-tool.git
+[submodule "tools/agent-server"]
+	path = tools/agent-server
+	url = https://github.com/shayanhoshyari/agent-server.git

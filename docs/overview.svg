@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 600" width="760" role="img" aria-label="Mac terminal and phone talk to Claude Code or Codex, which works on one git repo of realms, projects and tools">
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; text-anchor: middle; }
+    .t { font-size: 20px; font-weight: 600; }
+    .s { font-size: 15px; }
+    .big { font-size: 24px; font-weight: 700; }
+    .bar { font-size: 16px; }
+    .line { stroke: #8fa3bf; stroke-width: 1.5; fill: none; }
+  </style>
+  <rect x="0" y="0" width="760" height="600" rx="14" fill="#ffffff"/>
+
+  <!-- where you work from -->
+  <rect x="60" y="24" width="300" height="76" rx="12" fill="#eef1f6" stroke="#8fa3bf" stroke-width="1.5"/>
+  <text x="210" y="56" class="t">Mac terminal</text>
+  <text x="210" y="81" class="s">md-viewer in the browser</text>
+  <rect x="400" y="24" width="300" height="76" rx="12" fill="#eef1f6" stroke="#8fa3bf" stroke-width="1.5"/>
+  <text x="550" y="56" class="t">Phone</text>
+  <text x="550" y="81" class="s">Claude app · md-viewer-phone</text>
+  <path class="line" d="M210 100 V132 H550 V100 M380 132 V184"/>
+
+  <!-- the repo -->
+  <rect x="40" y="160" width="680" height="416" rx="16" fill="#f6f8fb" stroke="#8fa3bf" stroke-width="1.5" stroke-dasharray="7 6"/>
+
+  <rect x="110" y="184" width="540" height="84" rx="12" fill="#fbe9e4" stroke="#e07a5f" stroke-width="1.8"/>
+  <text x="380" y="221" class="big">Claude Code or Codex</text>
+  <text x="380" y="248" class="s">The agent: reads, reasons and edits</text>
+  <path class="line" d="M380 268 V302 M170 334 V302 H590 V334 M380 302 V334"/>
+
+  <rect x="70" y="334" width="200" height="92" rx="12" fill="#e6efe9" stroke="#6a9f7f" stroke-width="1.5"/>
+  <text x="170" y="371" class="t">Realms</text>
+  <text x="170" y="398" class="s">Ongoing areas of life</text>
+  <rect x="280" y="334" width="200" height="92" rx="12" fill="#e6efe9" stroke="#6a9f7f" stroke-width="1.5"/>
+  <text x="380" y="371" class="t">Projects</text>
+  <text x="380" y="398" class="s">One folder per effort</text>
+  <rect x="490" y="334" width="200" height="92" rx="12" fill="#e6efe9" stroke="#6a9f7f" stroke-width="1.5"/>
+  <text x="590" y="371" class="t">Tools</text>
+  <text x="590" y="398" class="s">Commands, skills, MCP</text>
+
+  <rect x="70" y="446" width="620" height="50" rx="10" fill="#e4e7ec"/>
+  <text x="380" y="477" class="bar">Markdown · Git · AGENTS.md · Google Drive for binary files</text>
+  <rect x="70" y="508" width="620" height="50" rx="10" fill="#e4e7ec"/>
+  <text x="380" y="539" class="bar">agent-server · keeps the Mac reachable from the phone</text>
+</svg>
