@@ -4,7 +4,7 @@ A blueprint of how I organise my life now that coding agents can do the bookkeep
 repo of markdown, worked on from Claude Code and Codex sessions or from a chat app. It replaced what I used before,
 including Notion and a bullet journal.
 
-<p align="center"><img src="docs/overview.svg" alt="Mac terminal and phone talk to Claude Code, Codex or a chat app, which works on one git repo of realms, projects and tools" width="720"></p>
+<p align="center"><img src="docs/overview.svg" alt="Mac terminal and phone talk to a coding agent or a chat app, which works on one git repo of realms, projects and tools" width="720"></p>
 
 ## What you get
 
