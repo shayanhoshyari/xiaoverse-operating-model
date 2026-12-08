@@ -34,9 +34,9 @@ in `tools/<tool>/` says what it is. Then open a Claude Code session in `realms/l
 ## Chat apps
 
 ChatGPT and claude.ai work on the repo through a GitHub connector, so "add renewing the passport
-to the todo" works from either phone app with no machine running. They read the `AGENTS.md` files
-and skills and commit through the GitHub API, but run no code: a skill that needs a command, an
-MCP server or a saved login still needs a coding agent.
+to the todo" works from either phone app with no machine running. They follow the `AGENTS.md`
+files and skills with a subset of a coding agent's abilities: nothing on your machine, plus
+whatever connectors the app has. A task that needs your machine still needs a coding agent.
 
 In each app's settings, connect GitHub with access to your repo, then add this to ChatGPT's
 [Custom Instructions](https://chatgpt.com/settings/personalization?instructions=chatgpt) and to

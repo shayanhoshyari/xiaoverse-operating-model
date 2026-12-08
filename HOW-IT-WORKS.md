@@ -77,9 +77,9 @@ own. The root `AGENTS.md` tells them to read it before working in a folder.
 
 Chat apps (ChatGPT, claude.ai) reach the repo through a GitHub connector and a custom
 instruction that points them at the root `AGENTS.md` ([SETUP.md](SETUP.md#chat-apps)). They
-read the same `AGENTS.md` files and skills and commit through the GitHub API, but run no code.
-A skill that only reads and edits markdown, such as `xv-todo`, works there, and some that use
-an MCP server work through the app's own connector, such as Gmail.
+follow the same `AGENTS.md` files and skills with a subset of a coding agent's abilities:
+nothing on your machine, plus whatever connectors the app has. A skill that only reads and edits
+markdown, such as `xv-todo`, works there.
 
 ### Only text goes in the repo
 
