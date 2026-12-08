@@ -10,14 +10,14 @@ by [PARA](https://fortelabs.com/blog/para/) (projects, areas, resources, archive
 what does the job.
 
 - `realms/<name>/`: an ongoing area with no end date, such as the household todo or learning a
-  language. A realm is knowledge and lists, not code.
+  language. A realm is knowledge and lists, plus the code its own skills run.
 - `projects/YYYY-MM-slug/`: one effort with an end, such as a trip, a house repair or a
   refactor, dated by the month it started. A finished project stays as written.
-- `tools/<tool>/`: anything with code that an agent uses, with the commands and skills it
+- `tools/<tool>/`: a general ability usable from anywhere, with the commands and skills it
   registers on the machine.
 
-The split decides where a new file goes without a judgement call: if it has an end date it is a
-project, if it has code it is a tool, otherwise it belongs to a realm.
+The split decides where a new file goes: if it has an end date it is a project, if it is code
+that serves no single realm or project it is a tool, otherwise it belongs to a realm.
 
 ```text
 AGENTS.md, CLAUDE.md          # the root map and the working rules
@@ -51,7 +51,7 @@ chores triggers it without the skill being named. In the sample realm,
 and [xv-todo](realms/life/.agents/skills/xv-todo/SKILL.md) says how to add, start and finish a
 row.
 
-### Anything with code is a tool, registered by folder name
+### A general ability is a tool, registered by folder name
 
 A tool is a folder in `tools/`. What it offers is found by folder name, with no config file:
 

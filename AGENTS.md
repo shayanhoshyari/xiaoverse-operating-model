@@ -7,8 +7,9 @@ Personal monorepo: living knowledge bases, assistant tooling, and dated one-off 
 Each folder's own `AGENTS.md` holds its detail. Before working in a folder, read its `AGENTS.md` and
 look in its `.agents/skills/` for a skill that fits.
 
-- `tools/<tool>/`: anything with code, with the commands, skills, MCP servers and daemons it
-  registers; `tools/install` sets them up. [tools/DESIGN.md](tools/DESIGN.md) holds the rules.
+- `tools/<tool>/`: a general ability usable from anywhere, with the commands, skills, MCP servers
+  and daemons it registers; `tools/install` sets them up. [tools/DESIGN.md](tools/DESIGN.md)
+  holds the rules.
   Agents can assume the commands it links (`md-viewer`, `google-tool`, …) are on `PATH`.
 - `realms/<name>/`: ongoing areas with no end date.
 - `projects/YYYY-MM-slug/`: one folder per effort with an end, dated by the month it started.

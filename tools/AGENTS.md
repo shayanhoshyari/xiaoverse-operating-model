@@ -1,6 +1,6 @@
 # tools
 
-One folder per tool: anything with code that an agent uses. [DESIGN.md](DESIGN.md) holds the
+One folder per tool: a general ability, usable from anywhere. [DESIGN.md](DESIGN.md) holds the
 rules and how `install` works; read it before adding or reshaping a tool.
 
 A tool folder holds its code (`scripts/` for PEP 723 scripts, or a `uv` package) and, by folder

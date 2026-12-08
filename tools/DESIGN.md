@@ -5,8 +5,9 @@ Claude Code, Codex and Antigravity (`agy`).
 
 ## Rules
 
-1. **Anything with code is a tool**, in `tools/<tool>/`. Knowledge lives in the realm that owns
-   it.
+1. **Code lives with what it serves.** Code for one realm or project sits in it, e.g. a skill's
+   script beside the skill. Code that is a general ability, usable from anywhere, is a tool, in
+   `tools/<tool>/`. Knowledge lives in the realm that owns it.
 2. **A tool registers what it has by folder name**, with no config file. The nesting is the same
    for every tool, even a one-script one.
    - `bin/<cmd>`: a command, run straight from the repo, so edits are live and nothing is built.
