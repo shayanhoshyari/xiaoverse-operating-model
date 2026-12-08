@@ -1,7 +1,7 @@
 # How it works
 
 The folder layout, the ideas behind it, and one item followed through the sample realm. The
-[README](README.md) says what the setup gives you and how to try it.
+[README](README.md) says what the setup gives you, and [SETUP.md](SETUP.md) how to install it.
 
 ## The map
 
@@ -65,7 +65,7 @@ and a second run with nothing to do prints `up to date`. Commands run from the r
 is live without a rebuild. A realm can make one of its own skills global by naming it in its
 `xiaoverse.toml`. [tools/DESIGN.md](tools/DESIGN.md) has the full rules.
 
-### Skills work in Claude Code, Codex and Antigravity
+### Skills work in Claude Code, Codex, Antigravity and chat apps
 
 A realm's skills live in `.agents/skills/`, which Codex and Antigravity read, and
 `.claude/skills` is a symlink to it for Claude Code. Each `CLAUDE.md` is one line, `@AGENTS.md`,
@@ -74,6 +74,12 @@ skill folders. Skill names start with `xv-`, so typing `/xv` lists them.
 
 One difference remains: Codex and Antigravity do not load a subfolder's `AGENTS.md` on their
 own. The root `AGENTS.md` tells them to read it before working in a folder.
+
+Chat apps (ChatGPT, claude.ai) reach the repo through a GitHub connector and a custom
+instruction that points them at the root `AGENTS.md` ([SETUP.md](SETUP.md#chat-apps)). They
+read the same `AGENTS.md` files and skills and commit through the GitHub API, but run no code.
+A skill that only reads and edits markdown, such as `xv-todo`, works there; one that calls a
+tool does not. That is a reason to keep a simple task's skill free of code.
 
 ### Only text goes in the repo
 

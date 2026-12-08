@@ -1,10 +1,10 @@
 # xiaoverse operating model
 
 A blueprint of how I organise my life now that coding agents can do the bookkeeping: one git
-repo of markdown, worked on from Claude Code and Codex sessions. It replaced what I used before,
+repo of markdown, worked on from Claude Code and Codex sessions or from a chat app. It replaced what I used before,
 including Notion and a bullet journal.
 
-<p align="center"><img src="docs/overview.svg" alt="Mac terminal and phone talk to Claude Code or Codex, which works on one git repo of realms, projects and tools" width="720"></p>
+<p align="center"><img src="docs/overview.svg" alt="Mac terminal and phone talk to Claude Code, Codex or a chat app, which works on one git repo of realms, projects and tools" width="720"></p>
 
 ## What you get
 
@@ -18,7 +18,9 @@ including Notion and a bullet journal.
   table of contents and sortable tables, grep it, see what changed, and undo it.
 - **Your own tools, on every agent.** A script or skill dropped in `tools/` is linked into
   Claude Code, Codex and Antigravity by one install command.
-- **No agent runtime to maintain.** The agent is Claude Code or Codex as they ship. The repo
+- **From a chat app too.** ChatGPT or claude.ai with a GitHub connector follow the same rules,
+  so the todo works from their phone apps with no machine running.
+- **No agent runtime to maintain.** The agent is Claude Code, Codex or a chat app as they ship. The repo
   holds only your content and your rules, so it gets better when they do.
 
 This repo is a snapshot from December 2026: the rule files and the install script of my private
@@ -27,31 +29,12 @@ with the private one.
 
 ## Try it
 
-You need git, [uv](https://docs.astral.sh/uv/) and Claude Code, Codex or Antigravity. The
-LaunchAgent part is macOS only.
+[SETUP.md](SETUP.md) has two ways in:
 
-```bash
-git clone --recurse-submodules https://github.com/shayanhoshyari/xiaoverse-operating-model
-cd xiaoverse-operating-model
-HOME=$(mktemp -d) tools/install --no-mcp --no-launchd   # dry run: see what it would link
-tools/install
-```
-
-`tools/install` links:
-
-- the commands `md-viewer`, `google-tool`, `microsoft-tool` and `agent-server` into
-  `~/.local/bin/`;
-- the skills `xv-md-viewer`, `xv-microsoft` and `xv-agent-server`, and the sample realm's
-  `xv-todo`, into `~/.claude/skills/`, `~/.agents/skills/` and `~/.gemini/config/skills/`;
-- the `google-mcp` MCP server into each harness whose CLI is installed (`--no-mcp` skips it);
-- agent-server's LaunchAgent, which it loads (`--no-launchd` skips it).
-
-It replaces a symlink of the same name that points elsewhere, so if you already installed one of
-these tools from its own clone, the link moves to this one. It never touches a real file.
-
-The tools need a one-time setup before they work, such as a Google sign-in. Each tool's README
-in `tools/<tool>/` says what it is. Then open a Claude Code session in `realms/life/` and ask
-"what's due?".
+- **From a chat app.** Connect GitHub in ChatGPT or claude.ai and paste one instruction. Nothing
+  to install; the todo works, the tools do not.
+- **On your machine.** Clone it and run `tools/install`, then work from Claude Code, Codex or
+  Antigravity with every tool.
 
 ## Start your own
 

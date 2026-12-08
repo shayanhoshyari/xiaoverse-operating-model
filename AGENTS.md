@@ -12,6 +12,7 @@ look in its `.agents/skills/` for a skill that fits.
   holds the rules.
   Agents can assume the commands it links (`md-viewer`, `google-tool`, …) are on `PATH`.
 - `realms/<name>/`: ongoing areas with no end date.
+- `SETUP.md`: one-time setup of a machine and of the chat apps.
 - `projects/YYYY-MM-slug/`: one folder per effort with an end, dated by the month it started.
   [projects/AGENTS.md](projects/AGENTS.md) holds the index.
 
@@ -28,6 +29,7 @@ look in its `.agents/skills/` for a skill that fits.
 - AGENTS.md: the map, plus what an agent needs before touching anything in its folder: what each file is for, rules and formats that more than one task needs, and which skill owns which file. It loads when a file in its folder is read, so it stays short.
 - Skill: one kind of task, such as finding slots, adding a coding question, or being given a recording. It holds the steps and the detail only that task needs, and loads when the task comes up. Each skill's description names the situation, so an implicit trigger (a pasted recording) works too.
 - Skill names start with `xv-`. A tool's skill lives in `tools/<tool>/skills/xv-<name>/`, is global, and calls the tool's command (from its `bin/`) by name. A realm's or project's own skill lives in its `.agents/skills/xv-<name>/`, with `.claude/skills` a link to that folder, and is picked up when an agent runs from there; the realm's `xiaoverse.toml` can list it in `global_skills` to make it global.
+- Two kinds of agent work here. Coding agents (Claude Code, Codex, Antigravity) have a checkout and a shell. Chat apps (ChatGPT, claude.ai) reach the repo through a GitHub connector: they read the AGENTS.md files and skills and commit through the GitHub API, but run no code, so commands, MCP servers and saved logins are out of their reach. A skill that runs no code works in both, so a task that only reads and edits markdown keeps its skill code-free.
 - A folder with its own conventions gets a short `AGENTS.md`.
 - A `README.md` is a wrapper around a folder's content for a human reader. Nothing else depends on it.
 - Skills are a plain `SKILL.md`, no generated bloat. Code a skill runs is a single PEP 723 script or a CLI backed by its own `uv` package, whichever fits its size: in a tool, behind a command in `bin/`; in a realm skill, beside its `SKILL.md`, named by a path relative to the `SKILL.md`.
