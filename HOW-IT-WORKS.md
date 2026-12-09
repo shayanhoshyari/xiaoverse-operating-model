@@ -32,6 +32,7 @@ realms/
   tennis/                     # sample realm: notes filed from the phone
 projects/
   AGENTS.md                   # rules and the index
+  2026-12-drivers-license-renewal/   # a project with its own skill
   2026-12-tennis-glasses-strap/   # a small everyday one
 ```
 
@@ -76,6 +77,12 @@ chores triggers it without the skill being named. In the sample realm,
 [realms/life/AGENTS.md](realms/life/AGENTS.md) says what `todo.md`, `now.md` and `done.md` are,
 and [xv-todo](realms/life/.agents/skills/xv-todo/SKILL.md) says how to add, start and finish a
 row.
+
+A project can have skills too, for a task that only exists while the project does. The agent
+picks them up when it works in the project's folder, and they end with the project. The sample
+[driver's license renewal](projects/2026-12-drivers-license-renewal/README.md) has
+[xv-license-status](projects/2026-12-drivers-license-renewal/.agents/skills/xv-license-status/SKILL.md),
+which checks the DMV's status page and keeps the project's status log.
 
 ### A general ability is a tool, registered by folder name
 
