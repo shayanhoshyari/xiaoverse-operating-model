@@ -27,6 +27,7 @@ tools/
   md-viewer/ google/ microsoft/ agent-server/    # git submodules
 realms/
   AGENTS.md
+  chinese/                    # sample realm: a coach for learning Chinese
   life/                       # sample realm: the household todo
 projects/
   AGENTS.md                   # rules and the index

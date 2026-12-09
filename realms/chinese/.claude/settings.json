@@ -1,0 +1,6 @@
+{
+  "statusLine": {
+    "type": "command",
+    "command": "printf '\\033[1;33;41m 🀄 中文 zhōngwén \\033[0m'"
+  }
+}

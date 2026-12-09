@@ -10,6 +10,10 @@ including Notion and a bullet journal.
 
 - **A todo list you talk to.** "Add: renew the passport by March", "the gutters are done",
   "what's due?". The agent keeps the table, the recurring dates and the done log.
+- **A coach, not just a list.** A realm can run a practice: the sample
+  [Chinese realm](realms/chinese/README.md) has a rough plan, a week's plan, a 10-minute daily
+  session, spaced review of everything learned, and a weekly wrap-up that sets the next week's
+  pace. My weight realm runs the same loop: a nightly reflection and a weekly check-in.
 - **Notes from the phone.** Lines typed into one file on the phone get filed into the right
   place the next time an agent runs.
 - **Projects with a home.** A trip, a repair or a purchase to compare gets a dated folder with
@@ -42,7 +46,7 @@ The rule files are a skeleton that works on its own. To start from it:
 
 1. Clone it, or copy the files without the submodules you do not want.
 2. Rewrite the "Working with the user" section of `AGENTS.md` for yourself.
-3. Replace `realms/life/` and the sample project with your own, and update the lists in
+3. Replace the sample realms and projects with your own, and update the lists in
    `realms/AGENTS.md` and `projects/AGENTS.md`.
 4. Add a tool as a folder in `tools/` with a `bin/` or `skills/` folder, or as a submodule, and
    run `tools/install`.
