@@ -1,36 +1,52 @@
 # xiaoverse operating model
 
-A blueprint of how I organise my life now that coding agents can do the bookkeeping: one git
-repo of markdown, worked on from Claude Code and Codex sessions or from a chat app. It replaced what I used before,
-including Notion and a bullet journal.
+One git repo of markdown that holds the running parts of a life: the todo, what you are
+learning, habits, projects. You talk to an AI agent in plain words, and it reads and edits the
+files, following rules that are written in the same repo. I use it in place of Notion and a
+bullet journal.
 
 <p align="center"><img src="docs/overview.svg" alt="Mac terminal and phone talk to a coding agent or a chat app, which works on one git repo of realms, projects and tools" width="720"></p>
 
-## What you get
+This repo is a working sample you can try as it is, or copy to start your own.
 
-- **A todo list you talk to.** "Add: renew the passport by March", "the gutters are done",
-  "what's due?". The agent keeps the table, the recurring dates and the done log.
-- **A coach, not just a list.** A realm is a folder for one ongoing area of life, and it can run
-  a practice: the sample [Chinese realm](realms/chinese/README.md) has a plan, a 10-minute daily
-  session and spaced review. The same loop works for a habit, such as exercise or cooking.
-- **Notes from the phone.** Lines typed into one file on the phone get filed into the right
-  place when you ask an agent to file them. Nothing runs on a schedule.
-- **Projects with a home.** A trip, a repair or a purchase to compare gets a dated folder with
-  its plan and findings, linked from the todo row.
-- **Everything readable.** It is plain markdown in git: you can read it in the browser with a
-  table of contents and sortable tables, grep it, see what changed, and undo it.
-- **Your own tools, on every agent.** A script or skill dropped in `tools/` is linked into
-  Claude Code, Codex and Antigravity by one install command.
-- **From a chat app too.** ChatGPT or claude.ai with a GitHub connector follow the same rules,
-  so the todo works from their phone apps with no machine running.
-- **No agent runtime to maintain.** The agent is Claude Code, Codex or a chat app as they ship. The repo
-  holds only your content and your rules, so it gets better when they do.
+## What using it looks like
 
-This repo is a snapshot from December 2026: the rule files and the install script of my private
-repo, called xiaoverse, with the personal content replaced by samples. It is not kept in sync
-with the private one.
+**Talk to it, and it keeps the files:** Ask or tell it in plain words, in any area: "what's due
+this week?", "let's do today's Chinese", "had the rice bowl for lunch". The agent reads the
+repo's rules, opens the right files, answers, and writes back what changed. Below, the todo.
+Every change is a git commit you can read and undo.
+
+<p align="center"><img src="docs/demo-1-markdown.svg" alt="A chat app asked what is due this week in xiaoverse: it goes through the GitHub connector to the repo, reads AGENTS.md, then realms/life/todo.md, and answers. Told the gutters are done, it edits todo.md and done.md, shown as a diff." width="880"></p>
+
+**The rules are yours:** How the agent behaves is plain sentences in the same repo. Say what
+bothers you once and it becomes a rule, or edit the file yourself. There is no other software
+to maintain: the agent is Claude Code, Codex or a chat app, as shipped.
+
+<p align="center"><img src="docs/demo-2-rules.svg" alt="Told its answers are too long and to make that a rule, the agent adds one plain sentence to AGENTS.md. The rules are markdown files you can read and change." width="880"></p>
+
+**One realm per area of life:** A realm is a folder for something ongoing, and it can coach,
+not only keep a list. The sample [Chinese realm](realms/chinese/README.md) runs a plan, a
+10-minute daily session and spaced review. The weight realm beside it shows one you could add;
+it is not in this repo. Something with an end, such as a trip or a repair, gets a dated project
+folder.
+
+<p align="center"><img src="docs/demo-3-realms.svg" alt="Two chats side by side: a Chinese study session that corrects a mistake and schedules the word for review in words.md, and a weight realm asked what to eat for lunch, which logs the meal." width="880"></p>
+
+**From wherever you are:** Three ways in, strongest first.
+
+- **At your machine:** a coding agent with every tool, and the files open in the browser.
+- **Phone, driving your machine:** the Claude app remote-controls a session on the Mac, so it can
+  do the same things.
+- **Phone, chat app alone:** ChatGPT or claude.ai through a GitHub connector, with no machine
+  running. It reads and edits the files, but has none of the tools.
+
+<p align="center"><img src="docs/demo-4-anywhere.svg" alt="The same question asked at the Mac in Claude Code with md-viewer open, and on the phone in a chat app with md-viewer-phone, both working on one git repo of markdown." width="880"></p>
 
 ## Try it
+
+The sample is a snapshot from December 2026 of my private repo, called xiaoverse: its rule files
+and install script, with the personal content replaced by samples. It is not kept in sync with
+the private one.
 
 [SETUP.md](SETUP.md) has two ways in:
 
