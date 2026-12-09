@@ -2,7 +2,7 @@
 
 This is a sample project: the dates and details are invented, and no state's site is named.
 
-My license expires on my birthday in February. Renewing online was not offered this time, so it
+My license expires in February. Renewing online was not offered this time, so it
 needs one office visit, then the new card comes by mail. The `xv-license-status` skill in this
 folder checks the DMV's status page and keeps the log below.
 

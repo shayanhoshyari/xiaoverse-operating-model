@@ -10,7 +10,7 @@ for that week. `roadmap.md` holds only the longer view.
 2. Pick the chunk, following the path in `AGENTS.md`: words from the lowest Level not finished,
    first its 🟡 rows with no Next review, then its 🔴 rows with no Next review, then new words of
    that level. At most one or two grammar points, with two or three sentences each in
-   `sentences.md`. The size follows the last wrap-up; the first weeks are about 15 to 25 words.
+   `sentences.md`. The size follows the last wrap-up; the first weeks are small, about 8 to 25 words.
 3. Create the file:
    - `# Week of <Saturday>`
    - `## Plan`: the words, the grammar, anything carried over, and anything else for the week. It

@@ -13,7 +13,7 @@ including Notion and a bullet journal.
 - **A coach, not just a list.** A realm can run a practice: the sample
   [Chinese realm](realms/chinese/README.md) has a rough plan, a week's plan, a 10-minute daily
   session, spaced review of everything learned, and a weekly wrap-up that sets the next week's
-  pace. My weight realm runs the same loop: a nightly reflection and a weekly check-in.
+  pace. The same loop works for a habit, such as exercise or cooking.
 - **Notes from the phone.** Lines typed into one file on the phone get filed into the right
   place the next time an agent runs.
 - **Projects with a home.** A trip, a repair or a purchase to compare gets a dated folder with

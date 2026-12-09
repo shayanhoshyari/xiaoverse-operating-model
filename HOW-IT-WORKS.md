@@ -43,27 +43,12 @@ agents' session logs for what went wrong or took too long, and changing the rule
 
 ### How the rules were found
 
-In October 2026, before changing any rule, I had an agent read the 302 Claude Code session
-transcripts (`~/.claude/projects/`) from one realm and count where I had corrected it:
-
-- **Answers too long**: about 35 corrections across 30+ sessions. A rule already said "be
-  concise", but it sat mid-list in a subfolder. It moved to the root `AGENTS.md`.
-- **Edits when I had asked a question**: about 12 corrections, plus 64 messages where I had
-  added "just answer" up front. New rule: a question gets an answer, not an edit.
-- **`AGENTS.md` files gathering trivia**, a "do not X" from each past fix and links into
-  archived files: about 10. New rule: an `AGENTS.md` reads as if written fresh today.
-- **Folder rules missing from most sessions.** Claude Code then loaded a subfolder's
-  `AGENTS.md` only when the agent opened a file there with its Read tool, not on `cat`, `sed`
-  or `grep`. Of 242 sessions that worked in one folder, 67 had its rules. A twelve-line
-  procedure was missing from 19 of the 27 sessions that needed it, and every repeated mistake
-  with it was in those 19.
-
-The last one changed the layout. Each folder got a one-line `CLAUDE.md` (`@AGENTS.md`), which
-Claude Code loads on any read in the folder, so the rules arrive however the file is read.
-Procedures like that one moved out of `AGENTS.md` into skills, which load when the task comes
-up rather than when a file happens to be read. That is the split in the next section.
-
-Tokens were not the problem: the median session peaked at 80k of context.
+Once, before changing any rule, I had an agent read 302 of my past sessions and count where I
+had corrected it. The top three were answers that ran too long, edits when I had only asked a
+question, and `AGENTS.md` files filling up with trivia. Each became one line in the root
+`AGENTS.md`. It also showed that most sessions never saw a subfolder's rules: Claude Code skipped
+a subfolder's `AGENTS.md` unless a file there was opened a certain way. That is why every folder
+has a one-line `CLAUDE.md` that imports it.
 
 ### AGENTS.md is the map, a skill is one kind of task
 

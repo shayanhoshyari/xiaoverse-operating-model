@@ -30,7 +30,7 @@ of the batch.
    as misses. Not stored: a new one each time.
 5. Then the review, in small batches, words first, then sentences, then grammar, each as a table
    with hanzi alone and an empty answer column. Put words inside short sentences where possible.
-   the user answers in the file (Edit tab or row notes) and says so in chat, or in phone style
+   The user answers in the file (Edit tab or row notes) and says so in chat, or in phone style
    answers in chat and the agent copies the answers into the file; the user types hanzi with
    a pinyin keyboard. Write the corrections, with pinyin and a short hook for each miss, and the
    next batch into the same file. Explain only what was wrong. A hook is a short picture from the

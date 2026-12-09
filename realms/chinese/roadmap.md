@@ -5,7 +5,7 @@
 Rewritten at each week's wrap-up. As of 2026-12-04, after the first week:
 
 - **Stage**: 1, HSK 1 hanzi.
-- **Words by hanzi**: none known (🟢) yet, 10 in practice (2 of them starting this week).
+- **Words by hanzi**: none known (🟢) yet, 10 in practice (2 of them starting next week).
 - **Characters**: 14 distinct, across the words in practice. Reading starts at about 150.
 - **Pace**: the first week held 6 of its 8 words with four sessions; the second takes 2 new ones
   and carries the 2 that slipped. Look-alikes are the weak spot.
