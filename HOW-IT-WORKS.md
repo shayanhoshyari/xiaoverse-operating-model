@@ -29,6 +29,7 @@ realms/
   AGENTS.md
   chinese/                    # sample realm: a coach for learning Chinese
   life/                       # sample realm: the household todo
+  tennis/                     # sample realm: notes filed from the phone
 projects/
   AGENTS.md                   # rules and the index
   2026-12-tennis-glasses-strap/   # a small everyday one
@@ -159,3 +160,8 @@ line of `done.md` now:
 
 "What's due" lists overdue and upcoming rows without editing anything, and "sweep" flags rows
 that have gone stale or outgrown the table.
+
+The same `now.md` feeds other realms. Under `## Other inbox`, each realm has a `###` heading,
+and its own skill files those lines: a cue typed under `### Tennis` after a game is filed into
+[realms/tennis/notes.md](realms/tennis/notes.md) by `xv-tennis-inbox`, merged with a cue that
+says the same thing. One place to type on the phone, and each realm keeps its own format.
