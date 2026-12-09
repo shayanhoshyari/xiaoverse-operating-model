@@ -3,3 +3,6 @@ __pycache__/
 .venv/
 .ruff_cache/
 tmp/
+
+# Local plans for work on this repo; never published
+plans/
