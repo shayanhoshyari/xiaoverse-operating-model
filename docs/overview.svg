@@ -19,7 +19,7 @@
   <path class="line" d="M210 100 V132 H550 V100 M380 132 V184"/>
 
   <!-- the repo -->
-  <rect x="40" y="160" width="680" height="416" rx="16" fill="#f6f8fb" stroke="#8fa3bf" stroke-width="1.5" stroke-dasharray="7 6"/>
+  <rect x="40" y="316" width="680" height="260" rx="16" fill="#f6f8fb" stroke="#8fa3bf" stroke-width="1.5" stroke-dasharray="7 6"/>
 
   <rect x="110" y="184" width="540" height="84" rx="12" fill="#fbe9e4" stroke="#e07a5f" stroke-width="1.8"/>
   <text x="380" y="221" class="big">Coding agent or chat app</text>

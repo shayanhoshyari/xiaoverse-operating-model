@@ -26,7 +26,7 @@ look in its `.agents/skills/` for a skill that fits.
 ### AGENTS.md and skills
 
 - AGENTS.md: the map, plus what an agent needs before touching anything in its folder: what each file is for, rules and formats that more than one task needs, and which skill owns which file. It loads when a file in its folder is read, so it stays short. A folder with its own conventions gets one.
-- Skill: one kind of task, such as finding slots or being given a recording. It holds the steps and the detail only that task needs, and loads when the task comes up; its description names the situation, so an implicit trigger works too.
+- Skill: one kind of task, such as filing the todo inbox or running a daily study session. It holds the steps and the detail only that task needs, and loads when the task comes up; its description names the situation, so an implicit trigger works too.
 - Skill names start with `xv-`. A tool's skill lives in `tools/<tool>/skills/` and is global; a realm's or project's lives in its `.agents/skills/` and is picked up when an agent runs from there. [tools/DESIGN.md](tools/DESIGN.md) holds the rest.
 - Skills are a plain `SKILL.md`, no generated bloat. Code a skill runs sits behind a command in the tool's `bin/`, or for a realm skill beside its `SKILL.md`.
 - Chat apps (ChatGPT, claude.ai) also work on the repo, through GitHub ([SETUP.md](SETUP.md#chat-apps)), with a subset of a coding agent's abilities: nothing on this machine, plus whatever connectors the app has.

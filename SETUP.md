@@ -1,19 +1,24 @@
 # Setup
 
 Two ways to work on the repo: a coding agent on your machine, with every tool, or a chat app
-through GitHub, with nothing to install.
+through GitHub, with nothing to install. Either way you need an account with the agent's maker,
+usually a paid plan.
 
 ## On your machine
 
-You need git, [uv](https://docs.astral.sh/uv/) and Claude Code, Codex or Antigravity. The
-LaunchAgent part is macOS only.
+You need git, [uv](https://docs.astral.sh/uv/) and Claude Code, Codex or Antigravity, with
+`~/.local/bin` on your `PATH`. agent-server and the LaunchAgent step are macOS only; on anything
+else, always pass `--no-launchd`.
 
 ```bash
 git clone --recurse-submodules https://github.com/shayanhoshyari/xiaoverse-operating-model
 cd xiaoverse-operating-model
 HOME=$(mktemp -d) tools/install --no-mcp --no-launchd   # dry run: see what it would link
-tools/install
+tools/install --no-launchd                              # everything but the daemon
 ```
+
+Start with `--no-launchd`. Plain `tools/install` also loads agent-server's LaunchAgent, a daemon
+that starts at login; read [its README](https://github.com/shayanhoshyari/agent-server) first.
 
 `tools/install` links:
 
@@ -27,6 +32,11 @@ tools/install
 It replaces a symlink of the same name that points elsewhere, so if you already installed one of
 these tools from its own clone, the link moves to this one. It never touches a real file.
 
+To undo it, run each tool's own `uninstall` (`tools/md-viewer/uninstall`, and the same in
+`google`, `microsoft` and `agent-server`): it removes that tool's links, MCP entry and
+LaunchAgent. Then delete the `xv-todo` link from the three skill folders by hand, since it
+belongs to a realm, not a tool.
+
 The tools need a one-time setup before they work, such as a Google sign-in. Each tool's README
 in `tools/<tool>/` says what it is. Then open a Claude Code session in `realms/life/` and ask
 "what's due?".
@@ -37,6 +47,9 @@ ChatGPT and claude.ai work on the repo through a GitHub connector, so "add renew
 to the todo" works from either phone app with no machine running. They follow the `AGENTS.md`
 files and skills with a subset of a coding agent's abilities: nothing on your machine, plus
 whatever connectors the app has. A task that needs your machine still needs a coding agent.
+
+Connecting GitHub lets the app, and so its maker, read the repo, so give the connector access
+to that one repo only.
 
 In each app's settings, connect GitHub with access to your repo, then add this to ChatGPT's
 [Custom Instructions](https://chatgpt.com/settings/personalization?instructions=chatgpt) and to

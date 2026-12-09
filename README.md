@@ -10,12 +10,11 @@ including Notion and a bullet journal.
 
 - **A todo list you talk to.** "Add: renew the passport by March", "the gutters are done",
   "what's due?". The agent keeps the table, the recurring dates and the done log.
-- **A coach, not just a list.** A realm can run a practice: the sample
-  [Chinese realm](realms/chinese/README.md) has a rough plan, a week's plan, a 10-minute daily
-  session, spaced review of everything learned, and a weekly wrap-up that sets the next week's
-  pace. The same loop works for a habit, such as exercise or cooking.
+- **A coach, not just a list.** A realm is a folder for one ongoing area of life, and it can run
+  a practice: the sample [Chinese realm](realms/chinese/README.md) has a plan, a 10-minute daily
+  session and spaced review. The same loop works for a habit, such as exercise or cooking.
 - **Notes from the phone.** Lines typed into one file on the phone get filed into the right
-  place the next time an agent runs.
+  place when you ask an agent to file them. Nothing runs on a schedule.
 - **Projects with a home.** A trip, a repair or a purchase to compare gets a dated folder with
   its plan and findings, linked from the todo row.
 - **Everything readable.** It is plain markdown in git: you can read it in the browser with a
@@ -44,7 +43,9 @@ with the private one.
 
 The rule files are a skeleton that works on its own. To start from it:
 
-1. Clone it, or copy the files without the submodules you do not want.
+1. Copy the files into a new **private** repo of your own, leaving out the submodules you do not
+   want. It will hold your life, so do not fork this one in public. A chat app you connect
+   through GitHub gets access to that repo, and so does its maker.
 2. Rewrite the "Working with the user" section of `AGENTS.md` for yourself.
 3. Replace the sample realms and projects with your own, and update the lists in
    `realms/AGENTS.md` and `projects/AGENTS.md`.

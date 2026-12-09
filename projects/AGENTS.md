@@ -12,5 +12,4 @@ finished knowledge bases.
 
 ## Index
 
-- `2026-12-drivers-license-renewal/`: Renewing the driver's license: the plan, the status log, and a skill that checks the DMV.
-- `2026-12-tennis-glasses-strap/`: Keeping glasses on for tennis: Amazon straps, ear grips and nose pads compared.
+- `2026-12-tennis-glasses-strap/`: Keeping glasses on for tennis: Amazon straps and ear grips compared.

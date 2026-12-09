@@ -13,12 +13,10 @@ name, what it registers:
 - `launchd/<label>.plist`: a LaunchAgent template.
 
 A larger tool has its own `AGENTS.md`; read it before working inside that tool.
-One-time setup (sign-ins, sudoers) is a script in the tool, named in the root `SETUP.md` (left
-out of this snapshot) and in the tool's README.
+One-time setup (sign-ins, sudoers) is a script in the tool, named in the tool's README.
 
 Run `tools/install` after adding, renaming or removing any of the four, or a realm's
 `global_skills` entry. It is safe to re-run.
 
-A published tool that registers something (`google`, `microsoft`, `agent-server`, `md-viewer`) carries `install` and
-`uninstall` for strangers. They are generic and identical in all four: edit one and copy it to the
-others.
+A published tool (`google`, `microsoft`, `agent-server`, `md-viewer`) also has its own `install`
+and `uninstall`, which do for that one tool what `tools/install` does here.

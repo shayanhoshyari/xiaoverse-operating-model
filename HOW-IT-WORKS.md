@@ -32,8 +32,7 @@ realms/
   tennis/                     # sample realm: notes filed from the phone
 projects/
   AGENTS.md                   # rules and the index
-  2026-12-drivers-license-renewal/   # a project with its own skill
-  2026-12-tennis-glasses-strap/   # a small everyday one
+  2026-12-tennis-glasses-strap/   # sample project: a purchase to compare
 ```
 
 ## The ideas
@@ -46,9 +45,9 @@ agents' session logs for what went wrong or took too long, and changing the rule
 Once, before changing any rule, I had an agent read 302 of my past sessions and count where I
 had corrected it. The top three were answers that ran too long, edits when I had only asked a
 question, and `AGENTS.md` files filling up with trivia. Each became one line in the root
-`AGENTS.md`. It also showed that most sessions never saw a subfolder's rules: Claude Code skipped
-a subfolder's `AGENTS.md` unless a file there was opened a certain way. That is why every folder
-has a one-line `CLAUDE.md` that imports it.
+`AGENTS.md`. It also showed that most sessions never saw a subfolder's rules: Claude Code loads a
+folder's `CLAUDE.md`, not its `AGENTS.md`. That is why the root and each realm have a one-line
+`CLAUDE.md` that imports the `AGENTS.md` beside it.
 
 ### AGENTS.md is the map, a skill is one kind of task
 
@@ -63,11 +62,8 @@ chores triggers it without the skill being named. In the sample realm,
 and [xv-todo](realms/life/.agents/skills/xv-todo/SKILL.md) says how to add, start and finish a
 row.
 
-A project can have skills too, for a task that only exists while the project does. The agent
-picks them up when it works in the project's folder, and they end with the project. The sample
-[driver's license renewal](projects/2026-12-drivers-license-renewal/README.md) has
-[xv-license-status](projects/2026-12-drivers-license-renewal/.agents/skills/xv-license-status/SKILL.md),
-which checks the DMV's status page and keeps the project's status log.
+A project can have skills too, in its own `.agents/skills/`, for a task that only exists while
+the project does; they end with the project.
 
 ### A general ability is a tool, registered by folder name
 
@@ -94,10 +90,8 @@ One difference remains: Codex and Antigravity do not load a subfolder's `AGENTS.
 own. The root `AGENTS.md` tells them to read it before working in a folder.
 
 Chat apps (ChatGPT, claude.ai) reach the repo through a GitHub connector and a custom
-instruction that points them at the root `AGENTS.md` ([SETUP.md](SETUP.md#chat-apps)). They
-follow the same `AGENTS.md` files and skills with a subset of a coding agent's abilities:
-nothing on your machine, plus whatever connectors the app has. A skill that only reads and edits
-markdown, such as `xv-todo`, works there.
+instruction that points them at the root `AGENTS.md` ([SETUP.md](SETUP.md#chat-apps)). A skill
+that only reads and edits markdown, such as `xv-todo`, works there.
 
 ### Only text goes in the repo
 
