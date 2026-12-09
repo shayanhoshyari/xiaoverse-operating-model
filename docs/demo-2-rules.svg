@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 432" width="880" role="img" aria-label="The rules are yours, in plain sentences: in a chat the user asks the agent to make a rule, and it adds one plain sentence under Working with the user in AGENTS.md; a second card shows that how the todo works is also a plain markdown file, a skill file">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 432" width="880" role="img" aria-label="The rules are yours, in plain sentences: in a chat the user asks the agent to make a rule, and it adds one plain sentence under Working with the user in AGENTS.md; asked why the dentist is due on a date, it answers from the todo skill file, which is also plain markdown">
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
     .mono { white-space: pre; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
@@ -26,7 +26,7 @@
   <text x="28" y="40" class="cap">The rules are yours, in plain sentences</text>
 
   <g transform="translate(20 64)">
-    <rect x="0" y="0" width="404" height="220" rx="14" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+    <rect x="0" y="0" width="404" height="310" rx="14" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
     <path d="M1 30 V15 a14 14 0 0 1 14 -14 H389 a14 14 0 0 1 14 14 V30 Z" fill="#eef1f6"/>
     <line class="sep" x1="1" y1="30" x2="403" y2="30"/>
     <rect x="16" y="9" width="14" height="2" rx="1" fill="#8b95a7"/><rect x="16" y="14" width="14" height="2" rx="1" fill="#8b95a7"/><rect x="16" y="19" width="14" height="2" rx="1" fill="#8b95a7"/>
@@ -40,11 +40,21 @@
     <text x="28" y="115" class="ph">AGENTS.md: "Keep answers short: lead with the answer,</text>
     <text x="28" y="132" class="ph">cut background and recaps the user didn't ask for."</text>
 
-    <rect x="12" y="178" width="380" height="30" rx="15" fill="#eef1f6"/>
+    <rect x="184" y="162" width="204" height="26" rx="10" fill="#fbe9e4"/>
+    <text x="196" y="179" class="ph">why is the dentist due Nov 18?</text>
+
+    <rect x="16" y="198" width="352" height="51" rx="10" fill="#eef1f6"/>
+    <text x="28" y="218" class="ph">The todo's rules: for tasks that need booking, Due is</text>
+    <text x="28" y="235" class="ph">when to start the process. So call them by Nov 18.</text>
+
+    <rect x="12" y="268" width="380" height="30" rx="15" fill="#eef1f6"/>
   </g>
 
   <text x="462" y="164" class="lab">edits</text>
   <path class="arr" d="M430 176 H494 M488 171 L494 176 L488 181"/>
+
+  <text x="462" y="310" class="lab">reads</text>
+  <path class="arr" d="M430 322 H494 M488 317 L494 322 L488 327"/>
 
   <g transform="translate(500 64)">
     <rect x="0" y="0" width="360" height="168" rx="10" fill="#ffffff" stroke="#e3cf86"/>

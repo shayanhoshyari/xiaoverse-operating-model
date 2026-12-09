@@ -2,12 +2,11 @@
 
 One git repo of markdown that holds the running parts of a life: the todo, what you are
 learning, habits, projects. You talk to an AI agent in plain words, and it reads and edits the
-files, following rules that are written in the same repo. I use it in place of Notion and a
-bullet journal.
+files, following rules that are written in the same repo. The agent is any coding agent that
+reads `AGENTS.md` (Claude Code, Codex, Antigravity) or a chat app that can connect to GitHub
+(ChatGPT, claude.ai). I use it in place of Notion and a bullet journal.
 
-<p align="center"><img src="docs/overview.svg" alt="Mac terminal and phone talk to a coding agent or a chat app, which works on one git repo of realms, projects and tools" width="720"></p>
-
-This repo is a working sample you can try as it is, or copy to start your own.
+This repo is a working sample: try it as it is, or copy it to start your own.
 
 ## What using it looks like
 
@@ -20,44 +19,58 @@ Every change is a git commit you can read and undo.
 
 **The rules are yours:** How the agent behaves is plain sentences in the same repo. Say what
 bothers you once and it becomes a rule, or edit the file yourself. There is no other software
-to maintain: the agent is Claude Code, Codex or a chat app, as shipped.
+to maintain: the agent is an off-the-shelf coding agent or chat app, unmodified.
 
-<p align="center"><img src="docs/demo-2-rules.svg" alt="Told its answers are too long and to make that a rule, the agent adds one plain sentence to AGENTS.md. The rules are markdown files you can read and change." width="880"></p>
+<p align="center"><img src="docs/demo-2-rules.svg" alt="Told its answers are too long and to make that a rule, the agent adds one plain sentence to AGENTS.md. Asked why the dentist is due on a date, it answers from the todo skill file, which is also plain markdown." width="880"></p>
 
 **One realm per area of life:** A realm is a folder for something ongoing, and it can coach,
 not only keep a list. The sample [Chinese realm](realms/chinese/README.md) runs a plan, a
 10-minute daily session and spaced review. The weight realm beside it shows one you could add;
-it is not in this repo. Something with an end, such as a trip or a repair, gets a dated project
-folder.
+it is not in this repo.
 
 <p align="center"><img src="docs/demo-3-realms.svg" alt="Two chats side by side: a Chinese study session that corrects a mistake and schedules the word for review in words.md, and a weight realm asked what to eat for lunch, which logs the meal." width="880"></p>
 
 **From wherever you are:** Three ways in, strongest first.
 
 - **At your machine:** a coding agent with every tool, and the files open in the browser.
-- **Phone, driving your machine:** the Claude app remote-controls a session on the Mac, so it can
-  do the same things.
-- **Phone, chat app alone:** ChatGPT or claude.ai through a GitHub connector, with no machine
-  running. It reads and edits the files, but has none of the tools.
+- **Phone, driving your machine:** a phone app remote-controls a session on your machine, for
+  example the Claude app's remote control, so it can do the same things.
+- **Phone, chat app alone:** a chat app through its GitHub connector, with no machine running. It reads and edits the files, but has none of the tools.
 
 <p align="center"><img src="docs/demo-4-anywhere.svg" alt="The same question asked at the Mac in Claude Code with md-viewer open, and on the phone in a chat app with md-viewer-phone, both working on one git repo of markdown." width="880"></p>
 
-## Try it
+## How it is put together
 
-The sample is a snapshot from December 2026 of my private repo, called xiaoverse: its rule files
-and install script, with the personal content replaced by samples. It is not kept in sync with
-the private one.
+<p align="center"><img src="docs/overview.svg" alt="Mac terminal and phone talk to a coding agent or a chat app, which works on one git repo of realms, projects and tools" width="720"></p>
+
+Every file belongs to one of three kinds of folder:
+
+- **`realms/<name>/`:** an ongoing area with no end date, such as the todo or learning a language.
+- **`projects/YYYY-MM-slug/`:** one effort with an end, such as a trip, a repair or a purchase to
+  compare, with its plan and findings.
+- **`tools/<tool>/`:** an ability the agent can use from anywhere, such as reading mail or
+  serving these files in the browser. The [table below](#the-tools) lists them.
+
+Each folder has an `AGENTS.md` that tells the agent what is in it and how to work there.
+[HOW-IT-WORKS.md](HOW-IT-WORKS.md) has the full layout, the ideas behind it, and one todo item
+followed from the phone to the done log.
+
+## Try it
 
 [SETUP.md](SETUP.md) has two ways in:
 
-- **From a chat app.** Connect GitHub in ChatGPT or claude.ai and paste one instruction. Nothing
+- **From a chat app:** connect GitHub in ChatGPT or claude.ai and paste one instruction. Nothing
   to install; the todo works, the tools do not.
-- **On your machine.** Clone it and run `tools/install`, then work from Claude Code, Codex or
+- **On your machine:** clone it and run `tools/install`, then work from Claude Code, Codex or
   Antigravity with every tool.
+
+What you get is a snapshot from December 2026 of my private repo, called xiaoverse: its rule
+files and install script, with the personal content replaced by samples. It is not kept in sync
+with the private one.
 
 ## Start your own
 
-The rule files are a skeleton that works on its own. To start from it:
+The rule files are a skeleton that works on its own:
 
 1. Copy the files into a new **private** repo of your own, leaving out the submodules you do not
    want. It will hold your life, so do not fork this one in public. A chat app you connect
@@ -68,15 +81,12 @@ The rule files are a skeleton that works on its own. To start from it:
 4. Add a tool as a folder in `tools/` with a `bin/` or `skills/` folder, or as a submodule, and
    run `tools/install`.
 
-Nothing here fetches updates. The rules are the ones that worked for me in December 2026; change them when they do not fit.
-
-## How it works
-
-[HOW-IT-WORKS.md](HOW-IT-WORKS.md) has the folder layout, the ideas (what goes in an
-`AGENTS.md` and what in a skill, how tools register by folder name, how one skill works in three
-agents), and one todo item followed from the phone inbox to the done log.
+Nothing here fetches updates. The rules are the ones that worked for me in December 2026; change
+them when they do not fit.
 
 ## The tools
+
+Each is its own repo; the first four are included here as git submodules.
 
 | Tool | In this repo | What it does |
 |---|---|---|
