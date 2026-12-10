@@ -1,4 +1,4 @@
-# xiaoverse operating model
+# xiaoverse (small universe) operating model
 
 One git repo of markdown that holds the running parts of a life: the todo, what you are
 learning, habits, projects. You talk to an AI agent in plain words, and it reads and edits the
