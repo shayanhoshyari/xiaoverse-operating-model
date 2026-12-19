@@ -61,7 +61,7 @@ followed from the phone to the done log.
 
 - **From a chat app:** connect GitHub in ChatGPT or claude.ai and paste one instruction. Nothing
   to install; the todo works, the tools do not.
-- **On your machine:** clone it and run `tools/install`, then work from Claude Code, Codex or
+- **On your machine:** clone it and run `tools/structure/install`, then work from Claude Code, Codex or
   Antigravity with every tool.
 
 What you get is a snapshot from December 2026 of my private repo, called xiaoverse: its rule
@@ -79,7 +79,7 @@ The rule files are a skeleton that works on its own:
 3. Replace the sample realms and projects with your own, and update the lists in
    `realms/AGENTS.md` and `projects/AGENTS.md`.
 4. Add a tool as a folder in `tools/` with a `bin/` or `skills/` folder, or as a submodule, and
-   run `tools/install`.
+   run `tools/structure/install`.
 
 Nothing here fetches updates. The rules are the ones that worked for me in December 2026; change
 them when they do not fit.
@@ -91,9 +91,9 @@ Each is its own repo; the first four are included here as git submodules.
 | Tool | In this repo | What it does |
 |---|---|---|
 | [md-viewer](https://github.com/shayanhoshyari/md-viewer) | `tools/md-viewer` | Serves markdown in the browser with a table of contents, diagrams, math, sortable tables, git diffs and notes left from the page; checks links |
-| [google-agent-tool](https://github.com/shayanhoshyari/google-agent-tool) | `tools/google` | Gmail (read and drafts), Calendar, Drive and Sheets for a personal Google account, as the `google-tool` command and an MCP server; syncs binary files with Drive |
+| [google-agent-tool](https://github.com/shayanhoshyari/google-agent-tool) | `tools/google` | Gmail (read and drafts), Calendar, Drive and Sheets for a personal Google account, as the `google-tool` command and a skill; syncs binary files with Drive |
 | [microsoft-agent-tool](https://github.com/shayanhoshyari/microsoft-agent-tool) | `tools/microsoft` | Microsoft 365 for a work or school account: Outlook mail and calendar, SharePoint and OneDrive, Teams transcripts |
-| [agent-server](https://github.com/shayanhoshyari/agent-server) | `tools/agent-server` | Keeps a Mac usable from the Claude phone app with the lid closed: awake on AC power, with a `claude remote-control` server running |
+| [agent-server](https://github.com/shayanhoshyari/agent-server) | `tools/agent-server` | Keeps a Mac usable from the Claude phone app with the lid closed: awake on AC power, with `claude remote-control` and `codex remote-control` servers running |
 | [md-viewer-phone](https://github.com/shayanhoshyari/md-viewer-phone) | link only | A phone app on Cloudflare Workers to read a private GitHub repo and edit one notes file, such as `now.md`. It registers nothing on the machine, so it is not a submodule |
 
 ## License

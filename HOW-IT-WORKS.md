@@ -22,8 +22,8 @@ that serves no single realm or project it is a tool, otherwise it belongs to a r
 ```text
 AGENTS.md, CLAUDE.md          # the root map and the working rules
 tools/
-  DESIGN.md, AGENTS.md        # the tool rules, and how install works
-  install                     # links every tool's commands and skills
+  AGENTS.md                   # points to the structure tool
+  structure/                  # install, design, checks, hook and skills
   md-viewer/ google/ microsoft/ agent-server/    # git submodules
 realms/
   AGENTS.md
@@ -46,8 +46,8 @@ Once, before changing any rule, I had an agent read 302 of my past sessions and 
 had corrected it. The top three were answers that ran too long, edits when I had only asked a
 question, and `AGENTS.md` files filling up with trivia. Each became one line in the root
 `AGENTS.md`. It also showed that most sessions never saw a subfolder's rules: Claude Code loads a
-folder's `CLAUDE.md`, not its `AGENTS.md`. That is why the root and each realm have a one-line
-`CLAUDE.md` that imports the `AGENTS.md` beside it.
+folder's `CLAUDE.md`, not its `AGENTS.md`. That is why every `AGENTS.md` has a `CLAUDE.md` beside it,
+a symlink to it.
 
 ### AGENTS.md is the map, a skill is one kind of task
 
@@ -74,17 +74,17 @@ A tool is a folder in `tools/`. What it offers is found by folder name, with no 
 - `mcp/<server>.json`: an MCP server, registered with each agent harness.
 - `launchd/<label>.plist`: a macOS LaunchAgent.
 
-`tools/install` walks every tool and links or registers these. It runs no tool's own scripts,
-and a second run with nothing to do prints `up to date`. Commands run from the repo, so an edit
+`tools/structure/install` walks every tool and links or registers these. It runs no tool's own
+scripts, and a second run with nothing to do prints `up to date`. Commands run from the repo, so an edit
 is live without a rebuild. A realm can make one of its own skills global by naming it in its
-`xiaoverse.toml`. [tools/DESIGN.md](tools/DESIGN.md) has the full rules.
+`xiaoverse.toml`. [tools/structure/DESIGN.md](tools/structure/DESIGN.md) has the full rules.
 
 ### Skills work in Claude Code, Codex, Antigravity and chat apps
 
 A realm's skills live in `.agents/skills/`, which Codex and Antigravity read, and
-`.claude/skills` is a symlink to it for Claude Code. Each `CLAUDE.md` is one line, `@AGENTS.md`,
-so all three read the same file. `tools/install` links each global skill into all three global
-skill folders. Skill names start with `xv-`, so typing `/xv` lists them.
+`.claude/skills` is a symlink to it for Claude Code. Each `CLAUDE.md` is a symlink to the `AGENTS.md`
+beside it, so all three read the same file. `tools/structure/install` links each global skill
+into all three global skill folders. Skill names start with `xv-`, so typing `/xv` lists them.
 
 One difference remains: Codex and Antigravity do not load a subfolder's `AGENTS.md` on their
 own. The root `AGENTS.md` tells them to read it before working in a folder.
@@ -92,6 +92,18 @@ own. The root `AGENTS.md` tells them to read it before working in a folder.
 Chat apps (ChatGPT, claude.ai) reach the repo through a GitHub connector and a custom
 instruction that points them at the root `AGENTS.md` ([SETUP.md](SETUP.md#chat-apps)). A skill
 that only reads and edits markdown, such as `xv-todo`, works there.
+
+### Plans, and checks on every commit
+
+Work bigger than one edit gets a short plan in the `plans/` folder of the realm or project it
+belongs to: the spec and the steps in one file, agreed in chat before it runs, with each step
+ticked as it is done and any decision made on the way written under it. The `xv-structure-plan`
+skill holds the format.
+
+`tools/structure/install` also turns on a pre-commit hook that runs `repo-checks`: every
+`AGENTS.md` has its `CLAUDE.md` symlink, markdown links point at files and headings that exist,
+and a realm or project can add its own check script in its `xiaoverse.toml`. A commit that breaks a rule fails, whichever agent made it, and the
+`xv-structure-check` skill says how to fix it or add a check.
 
 ### Only text goes in the repo
 

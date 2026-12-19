@@ -13,29 +13,30 @@ else, always pass `--no-launchd`.
 ```bash
 git clone --recurse-submodules https://github.com/shayanhoshyari/xiaoverse-operating-model
 cd xiaoverse-operating-model
-HOME=$(mktemp -d) tools/install --no-mcp --no-launchd   # dry run: see what it would link
-tools/install --no-launchd                              # everything but the daemon
+HOME=$(mktemp -d) tools/structure/install --no-mcp --no-launchd   # dry run: see what it would link
+tools/structure/install --no-launchd                              # everything but the daemon
 ```
 
-Start with `--no-launchd`. Plain `tools/install` also loads agent-server's LaunchAgent, a daemon
+Start with `--no-launchd`. Plain `tools/structure/install` also loads agent-server's LaunchAgent, a daemon
 that starts at login; read [its README](https://github.com/shayanhoshyari/agent-server) first.
 
-`tools/install` links:
+`tools/structure/install` links:
 
 - the commands `md-viewer`, `google-tool`, `microsoft-tool` and `agent-server` into
   `~/.local/bin/`;
-- the skills `xv-md-viewer`, `xv-microsoft` and `xv-agent-server`, and the sample realm's
-  `xv-todo`, into `~/.claude/skills/`, `~/.agents/skills/` and `~/.gemini/config/skills/`;
-- the `google-mcp` MCP server into each harness whose CLI is installed (`--no-mcp` skips it);
-- agent-server's LaunchAgent, which it loads (`--no-launchd` skips it).
+- the skills `xv-md-viewer`, `xv-google`, `xv-microsoft`, `xv-agent-server`, the
+  `xv-structure-*` skills, and the sample realm's `xv-todo`, into `~/.claude/skills/`,
+  `~/.agents/skills/` and `~/.gemini/config/skills/`;
+- agent-server's LaunchAgent, which it loads (`--no-launchd` skips it);
+- the pre-commit hook, by setting this checkout's `core.hooksPath` when unset, so local commits
+  run `repo-checks`. Commits made through GitHub skip it.
 
 It replaces a symlink of the same name that points elsewhere, so if you already installed one of
 these tools from its own clone, the link moves to this one. It never touches a real file.
 
 To undo it, run each tool's own `uninstall` (`tools/md-viewer/uninstall`, and the same in
-`google`, `microsoft` and `agent-server`): it removes that tool's links, MCP entry and
-LaunchAgent. Then delete the `xv-todo` link from the three skill folders by hand, since it
-belongs to a realm, not a tool.
+`google`, `microsoft` and `agent-server`): it removes that tool's links and LaunchAgent. Then
+delete the `xv-todo` and `xv-structure-*` links from the three skill folders by hand, and run `git config --unset core.hooksPath` to turn off the hook.
 
 The tools need a one-time setup before they work, such as a Google sign-in. Each tool's README
 in `tools/<tool>/` says what it is. Then open a Claude Code session in `realms/life/` and ask

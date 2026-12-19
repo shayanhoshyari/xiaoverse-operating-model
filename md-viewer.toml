@@ -1,0 +1,41 @@
+# What md-viewer leaves out and serves as-is (tools/md-viewer/DESIGN.md, Config).
+# tmp and archive stay browsable in the tree but aren't checked by `md-viewer notes` and `links`.
+
+[tree]
+ignore = [
+    "__pycache__", 
+    ".dev.vars", 
+    ".DS_Store", 
+    ".git", 
+    ".mypy_cache", 
+    ".pytest_cache", 
+    ".remote", 
+    ".ruff_cache", 
+    ".venv", 
+    ".wrangler", 
+    "node_modules", 
+    "nohup.out", 
+    "vendor"
+]
+
+[check]
+ignore = [
+    "__pycache__", 
+    ".dev.vars", 
+    ".DS_Store", 
+    ".git", 
+    ".mypy_cache", 
+    ".pytest_cache", 
+    ".remote", 
+    ".ruff_cache", 
+    ".venv", 
+    ".wrangler", 
+    "archive", 
+    "node_modules", 
+    "nohup.out", 
+    "tmp", 
+    "vendor"
+]
+
+[files]
+binary = [".gif", ".ico", ".jpeg", ".jpg", ".pdf", ".png", ".svg", ".webp"]

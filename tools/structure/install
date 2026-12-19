@@ -1,4 +1,4 @@
-#!/usr/bin/env -S uv run --no-project --script
+#!/usr/bin/env -S uv run --quiet --no-project --script
 # code: language=python
 # /// script
 # requires-python = ">=3.12"
@@ -6,7 +6,8 @@
 # ///
 """
 Make every tool in tools/ and every exported realm skill available on this machine, to Claude
-Code, Codex and Antigravity (agy). tools/DESIGN.md has the rules this follows.
+Code, Codex and Antigravity (agy). See tools/structure/DESIGN.md for behavior and
+the xv-structure-tool skill for the tool layout.
 
 For every tools/<tool>/:
   bin/<cmd>               linked to ~/.local/bin/<cmd>
@@ -38,6 +39,7 @@ the job is not loaded. Nothing here removes a LaunchAgent.
 
 It runs no tool's own scripts. Safe to re-run: a run with nothing to do prints one line. Re-run
 after adding or removing a command, skill, MCP file, daemon, or a global_skills entry.
+Sets Git's core.hooksPath for this repo if it is unset.
 HOME is honoured; --no-mcp and --no-launchd leave the harness configs and launchd alone, for
 trying it against a temporary HOME.
 """
@@ -53,7 +55,8 @@ import tomllib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parent
+TOOLS_DIR = HERE.parent
+REPO = TOOLS_DIR.parent
 HOME = Path.home()
 BIN_DST = HOME / ".local" / "bin"
 SKILL_DSTS = [
@@ -81,7 +84,7 @@ def error(msg: str) -> None:
 
 
 def tools() -> list[Path]:
-    return sorted(p for p in HERE.iterdir() if p.is_dir() and not p.name.startswith("."))
+    return sorted(p for p in TOOLS_DIR.iterdir() if p.is_dir() and not p.name.startswith("."))
 
 
 # ---- collecting what should be linked ------------------------------------------------------
@@ -292,7 +295,7 @@ def launchctl(*args: str) -> subprocess.CompletedProcess[str]:
 
 
 def install_launchd() -> None:
-    templates = sorted(HERE.glob("*/launchd/*.plist"))
+    templates = sorted(TOOLS_DIR.glob("*/launchd/*.plist"))
     if not templates:
         return
     values = launchd_values()
@@ -321,6 +324,18 @@ def install_launchd() -> None:
         say(f"loaded {label} from {dst}")
 
 
+def install_git_hooks() -> None:
+    command = ("git", "-C", str(REPO), "config")
+    current = run(*command, "--get", "core.hooksPath")
+    if current.returncode == 0:
+        return
+    if current.returncode != 1:
+        error(f"reading core.hooksPath failed: {current.stderr.strip()}")
+        return
+    if run_checked(*command, "--local", "core.hooksPath", "tools/structure/git-hooks"):
+        say("set core.hooksPath to tools/structure/git-hooks")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--no-mcp", action="store_true", help="do not read or change any harness's MCP servers")
@@ -336,6 +351,7 @@ def main() -> None:
         register_mcp(wanted_servers(bins))
     if not args.no_launchd:
         install_launchd()
+    install_git_hooks()
 
     if errors:
         sys.exit(f"{len(errors)} error(s); see above")

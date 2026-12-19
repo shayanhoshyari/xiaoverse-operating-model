@@ -7,9 +7,8 @@ Personal monorepo: living knowledge bases, assistant tooling, and dated one-off 
 Each folder's own `AGENTS.md` holds its detail. Before working in a folder, read its `AGENTS.md` and
 look in its `.agents/skills/` for a skill that fits.
 
-- `tools/<tool>/`: a general ability usable from anywhere. [tools/DESIGN.md](tools/DESIGN.md)
-  holds the rules. Agents can assume the commands it links (`md-viewer`, `google-tool`, …) are on
-  `PATH`.
+- `tools/<tool>/`: a general ability usable from anywhere. Agents can assume the commands it links
+  (`md-viewer`, `google-tool`, …) are on `PATH`.
 - `realms/<name>/`: ongoing areas with no end date.
 - `SETUP.md`: one-time setup of a machine and of the chat apps.
 - `projects/YYYY-MM-slug/`: one folder per effort with an end.
@@ -27,7 +26,8 @@ look in its `.agents/skills/` for a skill that fits.
 
 - AGENTS.md: the map, plus what an agent needs before touching anything in its folder: what each file is for, rules and formats that more than one task needs, and which skill owns which file. It loads when a file in its folder is read, so it stays short. A folder with its own conventions gets one.
 - Skill: one kind of task, such as filing the todo inbox or running a daily study session. It holds the steps and the detail only that task needs, and loads when the task comes up; its description names the situation, so an implicit trigger works too.
-- Skill names start with `xv-`. A tool's skill lives in `tools/<tool>/skills/` and is global; a realm's or project's lives in its `.agents/skills/` and is picked up when an agent runs from there. [tools/DESIGN.md](tools/DESIGN.md) holds the rest.
+- Skill names start with `xv-`. A tool's skill lives in `tools/<tool>/skills/` and is global; a realm's or project's lives in its `.agents/skills/` and is picked up when an agent runs from there.
+- Use `xv-structure-plan` when writing, executing or archiving a plan in `plans/`.
 - Skills are a plain `SKILL.md`, no generated bloat. Code a skill runs sits behind a command in the tool's `bin/`, or for a realm skill beside its `SKILL.md`.
 - Chat apps (ChatGPT, claude.ai) also work on the repo, through GitHub ([SETUP.md](SETUP.md#chat-apps)), with a subset of a coding agent's abilities: nothing on this machine, plus whatever connectors the app has.
 - A `README.md` is a wrapper around a folder's content for a human reader. Nothing else depends on it.
@@ -36,6 +36,7 @@ look in its `.agents/skills/` for a skill that fits.
 
 ### Files and git
 
+- Local commits run `repo-checks` through a pre-commit hook. Use `xv-structure-check` when adding a check or when a commit fails a check.
 - Markdown headings stay plain: the `xv-md-viewer` skill supplies section numbers and the table of contents.
 - Only text goes in the repo. Binary and large files go on Google Drive and are linked from the `.md`; files code needs
   are synced with `google-tool files`.
@@ -45,5 +46,5 @@ look in its `.agents/skills/` for a skill that fits.
 
 ### Code
 
-- No shared build system; each folder that runs code is its own project. Python: a `uv` project, or PEP 723 inline-metadata scripts run with `uv run`. JS: an npm project with its tools pinned in `package.json`.
+- No shared build system; each folder that runs code is its own project. Python: a `uv` project, or PEP 723 inline-metadata scripts run with `uv run`. Wrappers and shebangs pass `uv run --quiet`, so uv's install and warning lines stay out of agent output. JS: an npm project with its tools pinned in `package.json`.
 - Only behavior a project's `DESIGN.md` states is a contract. Anything else, such as the response to an invalid request, may change in a refactor (for example to a new framework's defaults): update the tests and say what changed; don't preserve it.
