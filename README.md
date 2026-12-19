@@ -76,7 +76,8 @@ philosophy behind this layout, and one todo item followed from the phone to the 
 
 This README and everything in `about-this-template/` are for people getting to know the
 template. The repo does not need them: the `AGENTS.md` files and skills are self-contained, and
-no agent reads these. If you start your own repo from this one, leave them out.
+no agent reads these. If you start your own repo from this one, leave out this `README.md` and
+`about-this-template/`.
 
 ## Try it
 
