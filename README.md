@@ -66,9 +66,17 @@ The agent's instructions sit apart from what it works on:
 
 <p align="center"><img src="about-this-template/agents-wiring.svg" alt="Agent instructions (AGENTS.md, procedure and reference skills) point down to content, code and DESIGN.md; DESIGN.md cites reference skills" width="520"></p>
 
-The [xv-structure-agents](tools/structure/skills/xv-structure-agents/SKILL.md) skill has the
-rules, and [HOW-IT-WORKS.md](about-this-template/HOW-IT-WORKS.md) the full layout, the ideas behind it, and one todo
-item followed from the phone to the done log.
+The agent's own rules for writing these files are in the
+[xv-structure-agents](tools/structure/skills/xv-structure-agents/SKILL.md) skill.
+
+### More detail
+
+To keep this README short, [HOW-IT-WORKS.md](about-this-template/HOW-IT-WORKS.md) has the
+philosophy behind this layout, and one todo item followed from the phone to the done log.
+
+This README and everything in `about-this-template/` are for people getting to know the
+template. The repo does not need them: the `AGENTS.md` files and skills are self-contained, and
+no agent reads these. If you start your own repo from this one, leave them out.
 
 ## Try it
 
