@@ -1,7 +1,7 @@
 # How it works
 
 The folder layout, the ideas behind it, and one item followed through the sample realm. The
-[README](README.md) says what the setup gives you, and [SETUP.md](SETUP.md) how to install it.
+[README](../README.md) says what the setup gives you, and [SETUP.md](../SETUP.md) how to install it.
 
 ## The map
 
@@ -58,15 +58,15 @@ file in that folder, so it stays short.
 A skill (`SKILL.md`) holds the steps for one kind of task, such as filing the todo inbox, and
 loads only when that task comes up. Its description names the situation, so a pasted list of
 chores triggers it without the skill being named. In the sample realm,
-[realms/life/AGENTS.md](realms/life/AGENTS.md) says what `todo.md`, `now.md` and `done.md` are,
-and [xv-todo](realms/life/.agents/skills/xv-todo/SKILL.md) says how to add, start and finish a
+[realms/life/AGENTS.md](../realms/life/AGENTS.md) says what `todo.md`, `now.md` and `done.md` are,
+and [xv-todo](../realms/life/.agents/skills/xv-todo/SKILL.md) says how to add, start and finish a
 row.
 
 Some skills are references instead: the conventions for writing one kind of file, loaded when
 that file is being written. `xv-structure-tool` says how a tool folder is laid out, and
-[xv-structure-agents](tools/structure/skills/xv-structure-agents/SKILL.md) how AGENTS.md files and
-skills are written, with a picture of what points to what. A `DESIGN.md` beside code states what
-the code guarantees and may cite a reference skill; nothing points back at an `AGENTS.md`.
+[xv-structure-agents](../tools/structure/skills/xv-structure-agents/SKILL.md) how AGENTS.md files and
+skills are written, with a picture of what points to what. A `DESIGN.md` beside code holds its
+design and may cite a reference skill; nothing points back at an `AGENTS.md`.
 
 A project can have skills too, in its own `.agents/skills/`, for a task that only exists while
 the project does; they end with the project.
@@ -83,7 +83,7 @@ A tool is a folder in `tools/`. What it offers is found by folder name, with no 
 `tools/structure/install` walks every tool and links or registers these. It runs no tool's own
 scripts, and a second run with nothing to do prints `up to date`. Commands run from the repo, so an edit
 is live without a rebuild. A realm can make one of its own skills global by naming it in its
-`xiaoverse.toml`. [tools/structure/DESIGN.md](tools/structure/DESIGN.md) has the full rules.
+`xiaoverse.toml`. [tools/structure/DESIGN.md](../tools/structure/DESIGN.md) has the full rules.
 
 ### Skills work in Claude Code, Codex, Antigravity and chat apps
 
@@ -96,7 +96,7 @@ One difference remains: Codex and Antigravity do not load a subfolder's `AGENTS.
 own. The root `AGENTS.md` tells them to read it before working in a folder.
 
 Chat apps (ChatGPT, claude.ai) reach the repo through a GitHub connector and a custom
-instruction that points them at the root `AGENTS.md` ([SETUP.md](SETUP.md#chat-apps)). A skill
+instruction that points them at the root `AGENTS.md` ([SETUP.md](../SETUP.md#chat-apps)). A skill
 that only reads and edits markdown, such as `xv-todo`, works there.
 
 ### Plans, and checks on every commit
@@ -121,7 +121,7 @@ git. The repo stays small enough to clone onto anything, and an agent can grep a
 
 Here is one item going through the sample realm, `realms/life/`.
 
-The household writes into [now.md](realms/life/now.md) from a phone, through
+The household writes into [now.md](../realms/life/now.md) from a phone, through
 [md-viewer-phone](https://github.com/shayanhoshyari/md-viewer-phone), which commits the edit to
 the repo. Its `## Todo inbox` holds what has not been filed yet:
 
@@ -133,7 +133,7 @@ the repo. Its `## Todo inbox` holds what has not been filed yet:
 ```
 
 Asked to "file the inbox", the agent loads `xv-todo`, turns each line into a row of
-[todo.md](realms/life/todo.md), asks about anything unclear in one batch, and clears the lines.
+[todo.md](../realms/life/todo.md), asks about anything unclear in one batch, and clears the lines.
 The table has one row per open item, one-off and recurring:
 
 ```markdown
@@ -150,12 +150,12 @@ computed from Last done and Every. `⏳` marks a started item, and its Due is th
 check-in.
 
 The strap row started as one inbox line. Comparing straps needed more room than a Notes cell, so
-it became a project, [2026-12-tennis-glasses-strap](projects/2026-12-tennis-glasses-strap/README.md):
+it became a project, [2026-12-tennis-glasses-strap](../projects/2026-12-tennis-glasses-strap/README.md):
 one README with a status, a plan and a table of options. The row links it and keeps a few words
 on where it stands.
 
 When I say it is done, the row comes off and a line goes at the top of
-[done.md](realms/life/done.md). A recurring row stays, with Last done and Due moved on. The top
+[done.md](../realms/life/done.md). A recurring row stays, with Last done and Due moved on. The top
 line of `done.md` now:
 
 ```markdown
@@ -167,5 +167,5 @@ that have gone stale or outgrown the table.
 
 The same `now.md` feeds other realms. Under `## Other inbox`, each realm has a `###` heading,
 and its own skill files those lines: a cue typed under `### Tennis` after a game is filed into
-[realms/tennis/notes.md](realms/tennis/notes.md) by `xv-tennis-inbox`, merged with a cue that
+[realms/tennis/notes.md](../realms/tennis/notes.md) by `xv-tennis-inbox`, merged with a cue that
 says the same thing. One place to type on the phone, and each realm keeps its own format.

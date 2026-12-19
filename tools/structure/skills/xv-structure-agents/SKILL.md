@@ -8,7 +8,7 @@ description: Use when writing or revising an AGENTS.md or a skill in xiaoverse (
 ## Wiring
 
 Documentation has two homes. Put guidance for agents in `AGENTS.md` or `SKILL.md` and
-guarantees the code must uphold in `DESIGN.md`. Skip a separate `docs/` layer.
+the design of nearby code in `DESIGN.md`. Skip a separate `docs/` layer.
 
 `AGENTS.md` applies by location. A skill loads when relevant and can serve as a procedure,
 a reference, or both. `DESIGN.md` can cite conventions from a reference skill.
@@ -30,13 +30,13 @@ skinparam ArrowColor #42556B
 package "Agent instructions" #E7F1FF {
   component "**AGENTS.md**\nWhat applies here?" as A
   component "**SKILL.md**\nProcedure\nHow to do X" as P
-  component "**SKILL.md**\nReference\nWhat to know" as R
+  component "**SKILL.md**\nReference\nShared conventions" as R
 }
 
 package "Content &\nsoftware" #F2F4F7 {
   component "**Content**\nFacts" as F
   component "**Code**\nWork" as C
-  component "**DESIGN.md**\nGuarantees" as D
+  component "**DESIGN.md**\nLocal design" as D
 }
 
 A --> P
@@ -49,6 +49,9 @@ F -[hidden]right- C
 C <-right- D
 @enduml
 ```
+
+A local reference skill could hold the same design information.
+We use `DESIGN.md` so humans and agents can find it at a predictable path without a skill trigger.
 
 ## What goes where
 

@@ -15,20 +15,20 @@ this week?", "let's do today's Chinese", "had the rice bowl for lunch". The agen
 repo's rules, opens the right files, answers, and writes back what changed. Below, the todo.
 Every change is a git commit you can read and undo.
 
-<p align="center"><img src="docs/demo-1-markdown.svg" alt="A chat app asked what is due this week in xiaoverse: it goes through the GitHub connector to the repo, reads AGENTS.md, then realms/life/todo.md, and answers. Told the gutters are done, it edits todo.md and done.md, shown as a diff." width="880"></p>
+<p align="center"><img src="about-this-template/demo-1-markdown.svg" alt="A chat app asked what is due this week in xiaoverse: it goes through the GitHub connector to the repo, reads AGENTS.md, then realms/life/todo.md, and answers. Told the gutters are done, it edits todo.md and done.md, shown as a diff." width="880"></p>
 
 **The rules are yours:** How the agent behaves is plain sentences in the same repo. Say what
 bothers you once and it becomes a rule, or edit the file yourself. There is no other software
 to maintain: the agent is an off-the-shelf coding agent or chat app, unmodified.
 
-<p align="center"><img src="docs/demo-2-rules.svg" alt="Told its answers are too long and to make that a rule, the agent adds one plain sentence to AGENTS.md. Asked why the dentist is due on a date, it answers from the todo skill file, which is also plain markdown." width="880"></p>
+<p align="center"><img src="about-this-template/demo-2-rules.svg" alt="Told its answers are too long and to make that a rule, the agent adds one plain sentence to AGENTS.md. Asked why the dentist is due on a date, it answers from the todo skill file, which is also plain markdown." width="880"></p>
 
 **One realm per area of life:** A realm is a folder for something ongoing, and it can coach,
 not only keep a list. The sample [Chinese realm](realms/chinese/README.md) runs a plan, a
 10-minute daily session and spaced review. The weight realm beside it shows one you could add;
 it is not in this repo.
 
-<p align="center"><img src="docs/demo-3-realms.svg" alt="Two chats side by side: a Chinese study session that corrects a mistake and schedules the word for review in words.md, and a weight realm asked what to eat for lunch, which logs the meal." width="880"></p>
+<p align="center"><img src="about-this-template/demo-3-realms.svg" alt="Two chats side by side: a Chinese study session that corrects a mistake and schedules the word for review in words.md, and a weight realm asked what to eat for lunch, which logs the meal." width="880"></p>
 
 **From wherever you are:** Three ways in, strongest first.
 
@@ -37,13 +37,14 @@ it is not in this repo.
   example the Claude app's remote control, so it can do the same things.
 - **Phone, chat app alone:** a chat app through its GitHub connector, with no machine running. It reads and edits the files, but has none of the tools.
 
-<p align="center"><img src="docs/demo-4-anywhere.svg" alt="The same question asked at the Mac in Claude Code with md-viewer open, and on the phone in a chat app with md-viewer-phone, both working on one git repo of markdown." width="880"></p>
+<p align="center"><img src="about-this-template/demo-4-anywhere.svg" alt="The same question asked at the Mac in Claude Code with md-viewer open, and on the phone in a chat app with md-viewer-phone, both working on one git repo of markdown." width="880"></p>
 
 ## How it is put together
 
-<p align="center"><img src="docs/overview.svg" alt="Mac terminal and phone talk to a coding agent or a chat app, which works on one git repo of realms, projects and tools" width="720"></p>
+### One repo, three kinds of folder
 
-Every file belongs to one of three kinds of folder:
+A coding agent on the Mac, or a chat app from the phone, works on one git repo. Every file in it
+belongs to one of three kinds of folder:
 
 - **`realms/<name>/`:** an ongoing area with no end date, such as the todo or learning a language.
 - **`projects/YYYY-MM-slug/`:** one effort with an end, such as a trip, a repair or a purchase to
@@ -51,15 +52,23 @@ Every file belongs to one of three kinds of folder:
 - **`tools/<tool>/`:** an ability the agent can use from anywhere, such as reading mail or
   serving these files in the browser. The [table below](#the-tools) lists them.
 
-Each folder has an `AGENTS.md` that tells the agent what is in it and how to work there.
-Skills hold either the steps for one kind of task or the conventions for writing one kind of
-file, and a `DESIGN.md` beside code states what that code guarantees. The
-[xv-structure-agents](tools/structure/skills/xv-structure-agents/SKILL.md) skill has the rules.
+<p align="center"><img src="about-this-template/overview.svg" alt="Mac terminal and phone talk to a coding agent or a chat app, which works on one git repo of realms, projects and tools" width="720"></p>
 
-<p align="center"><img src="docs/agents-wiring.svg" alt="Agent instructions (AGENTS.md, procedure and reference skills) point down to content, code and DESIGN.md; DESIGN.md cites reference skills" width="520"></p>
+### Instructions, content and code
 
-[HOW-IT-WORKS.md](HOW-IT-WORKS.md) has the full layout, the ideas behind it, and one todo item
-followed from the phone to the done log.
+The agent's instructions sit apart from what it works on:
+
+- **`AGENTS.md`:** one per folder, telling the agent what is in it and how to work there.
+- **Skills:** loaded when relevant; either the steps for one kind of task or the conventions for
+  writing one kind of file.
+- **`DESIGN.md`:** beside code, that code's design. It may cite a skill's conventions; nothing
+  points back at an `AGENTS.md`.
+
+<p align="center"><img src="about-this-template/agents-wiring.svg" alt="Agent instructions (AGENTS.md, procedure and reference skills) point down to content, code and DESIGN.md; DESIGN.md cites reference skills" width="520"></p>
+
+The [xv-structure-agents](tools/structure/skills/xv-structure-agents/SKILL.md) skill has the
+rules, and [HOW-IT-WORKS.md](about-this-template/HOW-IT-WORKS.md) the full layout, the ideas behind it, and one todo
+item followed from the phone to the done log.
 
 ## Try it
 
@@ -80,7 +89,9 @@ The rule files are a skeleton that works on its own:
 
 1. Copy the files into a new **private** repo of your own, leaving out the submodules you do not
    want. It will hold your life, so do not fork this one in public. A chat app you connect
-   through GitHub gets access to that repo, and so does its maker.
+   through GitHub gets access to that repo, and so does its maker. `README.md` and
+   `about-this-template/` explain this repo to a reader; nothing depends on them, so leave them
+   out or write your own.
 2. Rewrite the "Working with the user" section of `AGENTS.md` for yourself.
 3. Replace the sample realms and projects with your own, and update the lists in
    `realms/AGENTS.md` and `projects/AGENTS.md`.
