@@ -52,6 +52,12 @@ Every file belongs to one of three kinds of folder:
   serving these files in the browser. The [table below](#the-tools) lists them.
 
 Each folder has an `AGENTS.md` that tells the agent what is in it and how to work there.
+Skills hold either the steps for one kind of task or the conventions for writing one kind of
+file, and a `DESIGN.md` beside code states what that code guarantees. The
+[xv-structure-agents](tools/structure/skills/xv-structure-agents/SKILL.md) skill has the rules.
+
+<p align="center"><img src="docs/agents-wiring.svg" alt="Agent instructions (AGENTS.md, procedure and reference skills) point down to content, code and DESIGN.md; DESIGN.md cites reference skills" width="520"></p>
+
 [HOW-IT-WORKS.md](HOW-IT-WORKS.md) has the full layout, the ideas behind it, and one todo item
 followed from the phone to the done log.
 

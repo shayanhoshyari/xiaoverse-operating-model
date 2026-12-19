@@ -24,14 +24,9 @@ look in its `.agents/skills/` for a skill that fits.
 
 ### AGENTS.md and skills
 
-- AGENTS.md: the map, plus what an agent needs before touching anything in its folder: what each file is for, rules and formats that more than one task needs, and which skill owns which file. It loads when a file in its folder is read, so it stays short. A folder with its own conventions gets one.
-- Skill: one kind of task, such as filing the todo inbox or running a daily study session. It holds the steps and the detail only that task needs, and loads when the task comes up; its description names the situation, so an implicit trigger works too.
-- Skill names start with `xv-`. A tool's skill lives in `tools/<tool>/skills/` and is global; a realm's or project's lives in its `.agents/skills/` and is picked up when an agent runs from there.
+- Use `xv-structure-agents` when writing or revising an AGENTS.md or a skill.
+- A skill named in the instructions is at `tools/<tool>/skills/<name>/SKILL.md` for a tool, or in the realm's or project's `.agents/skills/<name>/`.
 - Use `xv-structure-plan` when writing, executing or archiving a plan in `plans/`.
-- Skills are a plain `SKILL.md`, no generated bloat. Code a skill runs sits behind a command in the tool's `bin/`, or for a realm skill beside its `SKILL.md`.
-- Chat apps (ChatGPT, claude.ai) also work on the repo, through GitHub ([SETUP.md](SETUP.md#chat-apps)), with a subset of a coding agent's abilities: nothing on this machine, plus whatever connectors the app has.
-- A `README.md` is a wrapper around a folder's content for a human reader. Nothing else depends on it.
-- An AGENTS.md reads as if written fresh today: how things are, not the history behind a rule or the mistake it prevents.
 - AGENTS.md files and skills record the working arrangement so far, not a spec. When one seems at odds with what the user wants, raise it with them.
 
 ### Files and git
@@ -47,4 +42,4 @@ look in its `.agents/skills/` for a skill that fits.
 ### Code
 
 - No shared build system; each folder that runs code is its own project. Python: a `uv` project, or PEP 723 inline-metadata scripts run with `uv run`. Wrappers and shebangs pass `uv run --quiet`, so uv's install and warning lines stay out of agent output. JS: an npm project with its tools pinned in `package.json`.
-- Only behavior a project's `DESIGN.md` states is a contract. Anything else, such as the response to an invalid request, may change in a refactor (for example to a new framework's defaults): update the tests and say what changed; don't preserve it.
+- Only behavior a project's `DESIGN.md` states is a contract. Use `xv-structure-design` when changing code that has one.

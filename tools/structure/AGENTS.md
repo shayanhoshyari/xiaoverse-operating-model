@@ -1,6 +1,7 @@
 # structure
 
-- `skills/` holds the conventions for plans, tools and design docs, and the folder cleanup workflow.
+- `skills/` holds the conventions for plans, tools, design docs, AGENTS.md files and skills, and
+  the folder cleanup workflow.
 - `install` registers tools and global skill exports for the whole repo. [DESIGN.md](DESIGN.md)
   specifies its behavior.
 - `bin/repo-checks` checks the working tree. `git-hooks/pre-commit` passes it the staged paths.

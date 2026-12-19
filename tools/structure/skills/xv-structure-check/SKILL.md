@@ -5,9 +5,8 @@ description: Add a xiaoverse repo or folder check, or diagnose a commit blocked 
 
 # Repo checks
 
-The [repo checks contract](../../DESIGN.md#repo-checks) lists what runs. Run `repo-checks`
-with no arguments to check the whole working tree, or pass repo-relative changed paths to
-select on-change checks as the hook does.
+Run `repo-checks` with no arguments to check the whole working tree, or pass repo-relative
+changed paths to select on-change checks as the hook does.
 
 ## Add a check
 

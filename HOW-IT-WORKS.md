@@ -49,7 +49,7 @@ question, and `AGENTS.md` files filling up with trivia. Each became one line in 
 folder's `CLAUDE.md`, not its `AGENTS.md`. That is why every `AGENTS.md` has a `CLAUDE.md` beside it,
 a symlink to it.
 
-### AGENTS.md is the map, a skill is one kind of task
+### AGENTS.md is the map, a skill is a task or a set of conventions
 
 Each folder with its own conventions has a short `AGENTS.md`: what each file is for, the formats
 more than one task needs, and which skill owns which file. It loads whenever the agent reads a
@@ -61,6 +61,12 @@ chores triggers it without the skill being named. In the sample realm,
 [realms/life/AGENTS.md](realms/life/AGENTS.md) says what `todo.md`, `now.md` and `done.md` are,
 and [xv-todo](realms/life/.agents/skills/xv-todo/SKILL.md) says how to add, start and finish a
 row.
+
+Some skills are references instead: the conventions for writing one kind of file, loaded when
+that file is being written. `xv-structure-tool` says how a tool folder is laid out, and
+[xv-structure-agents](tools/structure/skills/xv-structure-agents/SKILL.md) how AGENTS.md files and
+skills are written, with a picture of what points to what. A `DESIGN.md` beside code states what
+the code guarantees and may cite a reference skill; nothing points back at an `AGENTS.md`.
 
 A project can have skills too, in its own `.agents/skills/`, for a task that only exists while
 the project does; they end with the project.
