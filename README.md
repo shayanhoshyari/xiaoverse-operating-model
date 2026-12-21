@@ -56,18 +56,9 @@ belongs to one of three kinds of folder:
 
 ### Instructions, content and code
 
-The agent's instructions sit apart from what it works on:
-
-- **`AGENTS.md`:** one per folder, telling the agent what is in it and how to work there.
-- **Skills:** loaded when relevant; either the steps for one kind of task or the conventions for
-  writing one kind of file.
-- **`DESIGN.md`:** beside code, that code's design. It may cite a skill's conventions; nothing
-  points back at an `AGENTS.md`.
-
-<p align="center"><img src="about-this-template/agents-wiring.svg" alt="Agent instructions (AGENTS.md, procedure and reference skills) point down to content, code and DESIGN.md; DESIGN.md cites reference skills" width="520"></p>
-
-The agent's own rules for writing these files are in the
-[xv-structure-agents](tools/structure/skills/xv-structure-agents/SKILL.md) skill.
+The agent's instructions (`AGENTS.md` files and skills) sit apart from the content and code it
+works on. [agent-structure](https://github.com/shayanhoshyari/agent-structure) explains how they
+fit together, and checks and links them here.
 
 ### More detail
 
