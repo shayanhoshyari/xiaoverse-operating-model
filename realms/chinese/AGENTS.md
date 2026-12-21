@@ -30,11 +30,21 @@ Keep it simple: plain files, and process or tooling only once real use calls for
 - `sentences.md`: one table of sentences worth writing down and reviewing: the user's own
   corrected ones, ones the user finds interesting, and ones picked to practise a weak grammar
   point or word.
-- `.agents/skills/xv-study/`: the table formats, the review schedule, the daily session, starting
+- `skills/xv-study/`: the table formats, the review schedule, the daily session, starting
   and wrapping up a week, and phone style.
 - `.claude/settings.json`: a status line that shows which realm the session is in.
 
-# The path
+# Guidelines
+
+- Load the `xv-study` skill before running practice, starting or wrapping up a week, adding
+  anything to the record (also when the user only asks about a word), or reading dates from or
+  editing `words.md`, `grammar.md`, `sentences.md` or a week file.
+- Hanzi and pinyin always appear together, in every file and in chat: hanzi never without its
+  pinyin beside it, and pinyin never without its hanzi, e.g. 不好意思 bù hǎoyìsi. Pinyin has tone
+  marks. Exception: in practice and quizzes, items are shown as hanzi alone, with the pinyin given
+  after the answer or when the user asks.
+
+## The path
 
 - The HSK 3.0 syllabus (words, characters and grammar by level) sets the order things are taught
   in, from the agent's own knowledge. Nothing from it is copied in ahead: each week takes the next
@@ -50,13 +60,3 @@ Keep it simple: plain files, and process or tooling only once real use calls for
   grammar.
 - Resources: the agent. Extras to check before recommending: Pleco for lookup, graded readers
   (such as Mandarin Companion) once the vocabulary allows.
-
-# Guidelines
-
-- Load the `xv-study` skill before running practice, starting or wrapping up a week, adding
-  anything to the record (also when the user only asks about a word), or reading dates from or
-  editing `words.md`, `grammar.md`, `sentences.md` or a week file.
-- Hanzi and pinyin always appear together, in every file and in chat: hanzi never without its
-  pinyin beside it, and pinyin never without its hanzi, e.g. 不好意思 bù hǎoyìsi. Pinyin has tone
-  marks. Exception: in practice and quizzes, items are shown as hanzi alone, with the pinyin given
-  after the answer or when the user asks.

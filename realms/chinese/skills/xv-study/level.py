@@ -18,7 +18,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data" / "hsk-vocabulary.json"
-WORDS = HERE.parents[2] / "words.md"
+WORDS = HERE.parents[1] / "words.md"
 EDITION = "new-"
 URL = (
     "https://raw.githubusercontent.com/drkameleon/complete-hsk-vocabulary/"

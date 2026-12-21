@@ -1,0 +1,2 @@
+#!/bin/sh
+exec uv run --quiet --script "$(dirname "$(dirname "$(realpath "$0")")")/scripts/ty_script.py" "$@"

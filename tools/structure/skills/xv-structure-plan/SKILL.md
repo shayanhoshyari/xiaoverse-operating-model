@@ -1,4 +1,7 @@
 ---
+visibility:
+  - AGENTS.md
+  - tools/structure/skills/xv-structure-tidy/SKILL.md
 name: xv-structure-plan
 description: Write, execute, review or archive a plan in a plans/ folder for a scoped piece of work, such as a change, visit, call or interview.
 ---
@@ -36,5 +39,7 @@ description: Write, execute, review or archive a plan in a plans/ folder for a s
 - Once the user approves the work, update the status line and move the plan, with its working
   folder, into `plans/archive/`. If the user asked up front to execute and archive with no review,
   archive as soon as the work is done.
-- Live files may link to an active plan but never into `archive/`, so archiving removes the links
-  to the plan. Plans in the same `plans/` folder may link to one another, archived or not.
+- Live files may link to an active plan but never into `archive/`
+  ([a checked rule](../xv-structure-check/SKILL.md#what-the-checks-enforce)), so archiving removes
+  the links to the plan. Plans in the same `plans/` folder may link to one another, archived or
+  not.

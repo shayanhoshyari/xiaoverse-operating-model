@@ -1,0 +1,12 @@
+[skills]
+prefix = "xv-"
+
+[mcp]
+prefix = "xv-"
+
+[binaries]
+directories = ["tools/*/bin"]
+
+[guidance]
+submodules = true
+exclude = ["**/archive", "tools/agent-structure/examples"]

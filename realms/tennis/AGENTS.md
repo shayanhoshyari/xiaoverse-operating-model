@@ -1,3 +1,8 @@
+---
+extra-skills:
+  - xv-tennis-inbox
+---
+
 # Description
 
 The user's tennis notes: hints and guides for strokes and situations, kept in one file. Tennis
@@ -8,7 +13,8 @@ work is done from a Claude session opened in this folder.
 - `notes.md`: the notes, the user's only. A plain heading per stroke or situation (Forehand,
   Serve, Backhand, General tips, Practices), short cues under it as a list. No session log, no
   dates per cue.
-- `.agents/skills/xv-tennis-inbox/`: filing cues captured from the phone into `notes.md`.
+- `skills/xv-tennis-inbox/`: filing cues captured from the phone into `notes.md`.
+- `plans/` holds one-off plans for this realm.
 
 # Guidelines
 

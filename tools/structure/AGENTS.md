@@ -1,17 +1,21 @@
-# structure
+# Description
 
-- `skills/` holds the conventions for plans, tools, design docs, AGENTS.md files and skills, and
-  the folder cleanup workflow.
-- `install` registers tools and global skill exports for the whole repo. [DESIGN.md](DESIGN.md)
-  specifies its behavior.
-- `bin/repo-checks` checks the working tree. `git-hooks/pre-commit` passes it the staged paths.
-- `repo_checks_test.py` tests the checker and hook. From the repo root, run
-  `uv run --quiet --with pytest pytest tools/structure/repo_checks_test.py`.
-- `install_test.py` tests the repo-wide installer and the published install pair. From the repo
-  root, run `uv run --quiet --with pytest pytest tools/structure/install_test.py`.
+Sets up this checkout, checks it on commit and holds the conventions for maintaining xiaoverse.
 
-Each published tool that registers something carries the same byte-identical `install` and
-`uninstall` pair. `install` operates on its own tool folder and accepts `--repo PATH` for
-`{{REPO}}` in LaunchAgent templates. `uninstall` runs `install --uninstall`, which removes that
-tool's links, MCP entries and LaunchAgents. To change the pair, edit one copy, copy it to the
-other published tools (`google`, `microsoft`, `agent-server` and `md-viewer`), and run the tests.
+# Boundaries
+
+- The `structure` command, which checks guidance and generates its links, is the submodule in
+  `tools/agent-structure/`; its [DESIGN.md](../agent-structure/DESIGN.md) is the contract.
+- [DESIGN.md](DESIGN.md) specifies what this folder adds: setup and repo checks.
+- `skills/` holds the conventions for plans, tools, design docs, AGENTS.md files and skills,
+  the folder cleanup workflow and the context breakdown.
+- `bin/repo-install` and `scripts/repo_install.py` set up this checkout and its services.
+- `bin/repo-checks` and `scripts/repo_checks.py` check the working tree.
+  `git-hooks/pre-commit` passes staged paths in hook mode; the post-operation hooks sync generated outputs.
+- `bin/ty-script` runs `scripts/ty_script.py` to type-check PEP 723 scripts in their own environments.
+- `tests/` covers the scripts and hooks; the `Makefile` holds `make lint test`.
+
+# Guidelines
+
+- Set up this repo with `repo-install`. A tool's own `install` is for using that tool without this repo.
+- Run `make lint test` in this folder before a commit.

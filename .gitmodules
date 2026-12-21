@@ -10,3 +10,6 @@
 [submodule "tools/agent-server"]
 	path = tools/agent-server
 	url = https://github.com/shayanhoshyari/agent-server.git
+[submodule "tools/agent-structure"]
+	path = tools/agent-structure
+	url = https://github.com/shayanhoshyari/agent-structure.git

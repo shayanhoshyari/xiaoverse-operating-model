@@ -3,9 +3,8 @@ name: xv-study
 description: Run the user's Chinese study in realms/chinese. Use when the user asks for a daily session, practice, a quiz or a review, wants to start or wrap up a week, asks to add a word, grammar point or sentence, or before reading dates from or editing words.md, grammar.md, sentences.md or a week file.
 ---
 
-Paths are relative to the realm root, `realms/chinese/`, three folders up from this file, except
-this skill's own files (`level.py`, `session.md`, `week.md`), which are relative to this file's
-folder. The hanzi and pinyin rule is in `AGENTS.md`.
+Paths are relative to the realm root, `realms/chinese/`, except this skill's own files
+(`level.py`, `session.md`, `week.md`), which are relative to this file's folder. The hanzi and pinyin rule is in `AGENTS.md`.
 
 This file holds the rules everything shares: the tables, the review schedule and adding items.
 Each activity has its own file; read the one the task calls for:

@@ -1,72 +1,109 @@
-# Installer
+# Repo add-ons design
 
-Run `tools/structure/install` from anywhere. It finds the repo from its own location and honours
-`HOME`. It links or registers tools and global skill exports and runs no tool's scripts.
-Tool layout and template placeholders are defined in [xv-structure-tool](skills/xv-structure-tool/SKILL.md#registration).
+This folder sets up a checkout of the repo and checks it on commit. The `structure` command that
+checks guidance and generates its links is the `tools/agent-structure` submodule, whose contract is
+`tools/agent-structure/DESIGN.md`.
+
+| Part | What it does |
+|---|---|
+| `bin/repo-install` | Sets up a checkout. See [Setup](#setup). |
+| `git-hooks/` | Checks commits and keeps generated files current. See [Git hooks](#git-hooks). |
+| `bin/repo-checks` | Checks the working tree. See [Repo checks](#repo-checks). |
+| `bin/ty-script` | Type-checks single-file scripts. See [ty-script](#ty-script). |
+
+All of them need the submodules: `git submodule update --init`.
+
+## Setup
+
+`tools/structure/bin/repo-install` runs from anywhere, finds the repo from its own location and
+honours HOME. Running it again on a current setup changes nothing.
+
+1. Run `structure sync`.
+2. Install the LaunchAgents and Git hooks:
 
 | What | Where it goes |
 |---|---|
-| `tools/*/bin/<cmd>` | symlink `~/.local/bin/<cmd>` |
-| `tools/*/skills/<name>/` (with a `SKILL.md`) | symlinks `~/.claude/skills/<name>`, `~/.agents/skills/<name>` (Codex), `~/.gemini/config/skills/<name>` (Antigravity) |
-| `global_skills` in `realms/*/xiaoverse.toml` and `projects/*/xiaoverse.toml` | the same three skill folders, linked from that folder's skills folder |
-| `tools/*/mcp/<server>.json` | MCP server `<server>` in each harness, below |
-| `tools/*/launchd/<label>.plist` | filled in and copied to `~/Library/LaunchAgents/<label>.plist`, below |
+| `tools/*/launchd/<label>.plist` | filled in and copied to `~/Library/LaunchAgents/<label>.plist` |
 | `tools/structure/git-hooks/` | this checkout's `core.hooksPath`, if unset |
 
-The installer ignores other tables in `xiaoverse.toml`, including scheduled tasks.
+- `--no-launchd` leaves launchd alone, for trying setup against a temporary HOME.
+- Commands are linked into `.agents/bin`. Put it on PATH for interactive shells, for example with
+  direnv.
+- Skills and MCP servers are set up inside the checkout only. Setup writes nothing to the home
+  folder besides LaunchAgents.
+- Tools that are submodules keep their own independent installers.
 
-A skill or command name used twice, or a `global_skills` entry with no matching skill, is an
-error: the rest still runs, and the script exits non-zero at the end.
+### LaunchAgents
 
-MCP servers. A bare `command` that is one of the linked `bin/` commands is registered as
-`~/.local/bin/<cmd>`, so it does not depend on the harness's `PATH`. Each harness is skipped, with
-a one-line note, when its CLI is not on `PATH` or its config folder is missing. For each server
-the current entry is read and compared on command, args and env; only a difference is written:
+- The plist is copied because macOS can refuse a symlink. Its HOME, REPO, DIR, UV and PATH
+  placeholders are filled in, and PATH includes the checkout's `.agents/bin`.
+- A job is loaded or reloaded when its installed file differs or it is not loaded.
+- Installed LaunchAgents stay, even if their template is removed. A tool's own `uninstall` removes
+  its LaunchAgents.
 
-| Harness | Reads | Writes |
-|---|---|---|
-| Claude Code (user scope) | `mcpServers` in `~/.claude.json` | `claude mcp remove -s user`, then `claude mcp add-json -s user` |
-| Codex | `codex mcp get <name> --json` | `codex mcp remove`, then `codex mcp add <name> --env K=V -- <cmd> <args>` |
-| Antigravity | `mcpServers` in `~/.gemini/config/mcp_config.json` | `agy mcp add --env K=V <name> -- <cmd> <args>`, which replaces an entry |
+**Installing from inside a job.** Reloading a job kills its descendants, which can include the
+install itself, such as in a session started from the phone through agent-server. `repo-install`
+guards against this; the tools' own `install` does not.
 
-Servers without an `mcp/` file are never touched, so removing a file leaves its registration in
-place.
+- It gets the job's PID from `launchctl print` and checks whether that is an ancestor of the install.
+- By default it leaves that job's plist unchanged, does the rest, then exits nonzero with an error
+  that names the job and asks for `--force`.
+- With `--force` it writes the plist and hands `bootout` and `bootstrap` to a detached process in its
+  own session. That process waits about 2 s so the install can finish, and logs to a file in
+  `$TMPDIR` whose path the install prints. The session running the install ends when the job reloads.
 
-The installer fills in the documented LaunchAgent template placeholders and copies the resulting
-plist because macOS can refuse a symlink. It loads or reloads the job when the installed file
-differs or the job is unloaded. The repo-wide installer keeps existing LaunchAgents installed,
-even if their templates are removed. A published tool's `uninstall` removes its own LaunchAgents.
+## Git hooks
 
-Stale links. In the three skill folders and `~/.local/bin`, a symlink that points into this repo
-and is not one this run creates is removed, with a line printed. Real files and folders, and links
-pointing outside the repo, are never touched.
+| Hook | What it does |
+|---|---|
+| pre-commit | Runs `repo-checks --hook --stdin` on the staged paths. A failure stops the commit. |
+| post-checkout, post-merge, post-rewrite | Run `structure sync`. A failure prints the errors and the retry command, but the Git operation still succeeds. |
 
-Re-running against a current installation is a no-op and prints `up to date`.
-`--no-mcp` and `--no-launchd` leave the harness configs and launchd alone, for trying it against a
-temporary `HOME`.
+Use these hooks rather than `structure install-hook`: pre-commit includes `structure hook`.
 
 ## Repo checks
 
-`repo-checks` checks the xiaoverse working tree. With no arguments it checks every folder.
-The pre-commit hook passes NUL-separated, repo-relative staged paths. A staged rename supplies
-both paths. Staged paths select which on-change checks run. Every check reads the working tree,
-so a fix in the working tree can pass even when it is missing from a partially staged commit.
-
-Repo checks are functions in `bin/repo-checks`. Each runs in one of two modes.
+`repo-checks` checks the working tree. Checks are functions in `scripts/repo_checks.py`.
 
 | Mode | Checks |
 |---|---|
-| Always | Ensure every tracked or non-ignored `AGENTS.md` has a sibling `CLAUDE.md` symlink to it. Create missing symlinks and fail with a message to stage them and retry. Report incorrect existing entries. |
-| Always | Check paths throughout the repo outside individual projects, including the root, `realms/` and `tools/`. |
-| On-change | Check paths throughout each touched project, including links and sources that point outside it. |
+| Always | Guidance: `structure check`, or `structure hook` in pre-commit |
+| Always | Paths everywhere outside individual projects, including the root, `realms/` and `tools/` |
+| On-change | Paths in each touched project, including links and sources that point outside it |
+| On-change | `make lint` in each touched tool that has code |
 
-Path checks use md-viewer's relative Markdown link and heading rules. They reject links into
-`tmp/` and links into an `archive/` from outside its owning folder. They also check that local
-paths under `[tool.uv.sources]` in a `pyproject.toml` or PEP 723 script point to directories.
-A link to a file listed in a `files.toml` manifest of an enclosing folder passes even when
-the file isn't pulled.
-The root `md-viewer.toml` supplies the path check's ignore list, including `.repos` external clones.
+- With no arguments, every folder counts as touched.
+- Pre-commit runs `repo-checks --hook --stdin` with NUL-separated, repo-relative staged paths. A
+  staged rename supplies both paths.
+- Staged paths only select which on-change checks run. Path and lint checks read the working tree;
+  guidance checks also validate the staged files.
 
-Folder checks always run on-change. A realm or project can set a top-level
-`check = "relative/path/to/script"` in its `xiaoverse.toml`. The executable script runs from
-the owning folder. A non-zero exit fails the commit.
+**Submodules.** Path and lint checks cover only the files `git ls-files` lists in this repo, so
+submodule contents are neither path-checked nor linted here; each submodule checks its own. Links
+from this repo into a submodule are still checked. Guidance checks cover whatever `structure.toml`
+includes. A missing `tools/agent-structure` or `tools/md-viewer` stops the run with the command
+that fetches it.
+
+**Path checks** use md-viewer's rules for relative Markdown links and headings.
+
+- They reject links into `tmp/` and links into an `archive/` from outside its owning folder.
+- Local paths under `[tool.uv.sources]` in a `pyproject.toml` or PEP 723 script must point to
+  directories.
+- A link to a file listed in the `files.toml` of an enclosing folder passes even when the file is
+  not pulled.
+- The root `md-viewer.toml` supplies the ignore list.
+
+**Lint checks** run `make lint` in the tool's folder.
+
+- A tool has code if it has non-Markdown files outside `skills/`, `mcp/` and `launchd/`.
+- A missing `lint` target or a nonzero exit fails the check.
+- A touched tool folder that no longer exists is skipped.
+- `UV_LOCKED` stays unset, so script tools can build their environments without lockfiles.
+
+## ty-script
+
+`ty-script FILE...` type-checks PEP 723 scripts, each in the environment its header declares.
+
+- A file without a script header, or whose environment cannot be built, fails.
+- Every file is checked, and any failure makes the exit nonzero.
+- `TY` overrides the `ty` command, for example `TY="uvx ty@1.5.0"`.

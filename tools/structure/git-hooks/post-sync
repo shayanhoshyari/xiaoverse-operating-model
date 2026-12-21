@@ -1,0 +1,12 @@
+#!/bin/sh
+
+# Git runs these hooks from the repository root.
+export PATH="$PATH:$HOME/.local/bin:$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin"
+if [ "${0##*/}" = post-rewrite ]; then
+    cat >/dev/null
+fi
+tools/agent-structure/bin/structure sync && exit 0
+echo 'Guidance sync failed. Fix the diagnostics and retry tools/agent-structure/bin/structure sync.' >&2
+[ -f tools/agent-structure/bin/structure ] || echo 'Run: git submodule update --init' >&2
+# The Git operation has already completed; report sync failures separately.
+exit 0

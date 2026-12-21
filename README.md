@@ -85,37 +85,40 @@ no agent reads these. If you start your own repo from this one, leave out this `
 
 - **From a chat app:** connect GitHub in ChatGPT or claude.ai and paste one instruction. Nothing
   to install; the todo works, the tools do not.
-- **On your machine:** clone it and run `tools/structure/install`, then work from Claude Code, Codex or
-  Antigravity with every tool.
+- **On your machine:** clone it with its submodules and run `tools/structure/bin/repo-install`,
+  then work from Claude Code, Codex or Antigravity inside the repo, with every tool.
 
 What you get is a snapshot from December 2026 of my private repo, called xiaoverse: its rule
-files and install script, with the personal content replaced by samples. It is not kept in sync
+files and setup scripts, with the personal content replaced by samples. It is not kept in sync
 with the private one.
 
 ## Start your own
 
 The rule files are a skeleton that works on its own:
 
-1. Copy the files into a new **private** repo of your own, leaving out the submodules you do not
-   want. It will hold your life, so do not fork this one in public. A chat app you connect
-   through GitHub gets access to that repo, and so does its maker. `README.md` and
-   `about-this-template/` explain this repo to a reader; nothing depends on them, so leave them
-   out or write your own.
+1. Copy the files into a new **private** repo of your own and add the submodules you want.
+   Keep `agent-structure`, which checks and links the rules, and `md-viewer`, which the commit
+   checks use. If you drop another tool, also drop its skill from the top of `AGENTS.md` and fix
+   the links `repo-checks` reports. It will hold your life, so do not fork this one in public. A
+   chat app you connect through GitHub gets access to that repo, and so does its maker.
+   `README.md` and `about-this-template/` explain this repo to a reader; nothing depends on
+   them, so leave them out or write your own.
 2. Rewrite the "Working with the user" section of `AGENTS.md` for yourself.
 3. Replace the sample realms and projects with your own, and update the lists in
-   `realms/AGENTS.md` and `projects/AGENTS.md`.
-4. Add a tool as a folder in `tools/` with a `bin/` or `skills/` folder, or as a submodule, and
-   run `tools/structure/install`.
+   `realms/AGENTS.md` and `projects/BOUNDARIES.md`.
+4. Add a tool as a folder or a submodule in `tools/`, with a `bin/` or `skills/` folder, name its
+   skill in an `AGENTS.md`, and run `structure sync`.
 
 Nothing here fetches updates. The rules are the ones that worked for me in December 2026; change
 them when they do not fit.
 
 ## The tools
 
-Each is its own repo; the first four are included here as git submodules.
+Each is its own repo; all but the last are included here as git submodules.
 
 | Tool | In this repo | What it does |
 |---|---|---|
+| [agent-structure](https://github.com/shayanhoshyari/agent-structure) | `tools/agent-structure` | The `structure` command: checks how `AGENTS.md` files and skills depend on each other, and generates the links that agents read |
 | [md-viewer](https://github.com/shayanhoshyari/md-viewer) | `tools/md-viewer` | Serves markdown in the browser with a table of contents, diagrams, math, sortable tables, git diffs and notes left from the page; checks links |
 | [google-agent-tool](https://github.com/shayanhoshyari/google-agent-tool) | `tools/google` | Gmail (read and drafts), Calendar, Drive and Sheets for a personal Google account, as the `google-tool` command and a skill; syncs binary files with Drive |
 | [microsoft-agent-tool](https://github.com/shayanhoshyari/microsoft-agent-tool) | `tools/microsoft` | Microsoft 365 for a work or school account: Outlook mail and calendar, SharePoint and OneDrive, Teams transcripts |

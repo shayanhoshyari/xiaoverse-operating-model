@@ -70,7 +70,7 @@
     <text x="4" y="196" class="note">how the todo works is a file too</text>
     <rect x="0" y="206" width="360" height="104" rx="10" fill="#ffffff" stroke="#d0d7e2"/>
     <path d="M0 234 V216 a10 10 0 0 1 10 -10 H350 a10 10 0 0 1 10 10 V234 Z" fill="#eef1f6"/>
-    <text x="16" y="225" class="file">realms/life/.agents/skills/xv-todo/SKILL.md</text>
+    <text x="16" y="225" class="file">realms/life/skills/xv-todo/SKILL.md</text>
     <text x="16" y="258" class="ph">Due is YYYY-MM-DD. Optional on one-offs.</text>
     <text x="16" y="277" class="ph">For tasks that need booking (doctor, letters), Due is</text>
     <text x="16" y="294" class="ph">when to start the process.</text>

@@ -13,17 +13,19 @@ what does the job.
   language. A realm is knowledge and lists, plus the code its own skills run.
 - `projects/YYYY-MM-slug/`: one effort with an end, such as a trip, a house repair or a
   refactor, dated by the month it started. A finished project stays as written.
-- `tools/<tool>/`: a general ability usable from anywhere, with the commands and skills it
-  registers on the machine.
+- `tools/<tool>/`: a general ability usable from anywhere in the repo, with its commands and
+  skills.
 
 The split decides where a new file goes: if it has an end date it is a project, if it is code
 that serves no single realm or project it is a tool, otherwise it belongs to a realm.
 
 ```text
-AGENTS.md, CLAUDE.md          # the root map and the working rules
+AGENTS.md                     # the root map and the working rules
+structure.toml                # settings for the structure command
 tools/
-  AGENTS.md                   # points to the structure tool
-  structure/                  # install, design, checks, hook and skills
+  AGENTS.md                   # how to add a tool
+  agent-structure/            # git submodule: the structure command
+  structure/                  # setup, repo checks, git hooks and convention skills
   md-viewer/ google/ microsoft/ agent-server/    # git submodules
 realms/
   AGENTS.md
@@ -31,7 +33,8 @@ realms/
   life/                       # sample realm: the household todo
   tennis/                     # sample realm: notes filed from the phone
 projects/
-  AGENTS.md                   # rules and the index
+  AGENTS.md                   # rules
+  BOUNDARIES.md               # the index
   2026-12-tennis-glasses-strap/   # sample project: a purchase to compare
 ```
 
@@ -46,20 +49,20 @@ Once, before changing any rule, I had an agent read 302 of my past sessions and 
 had corrected it. The top three were answers that ran too long, edits when I had only asked a
 question, and `AGENTS.md` files filling up with trivia. Each became one line in the root
 `AGENTS.md`. It also showed that most sessions never saw a subfolder's rules: Claude Code loads a
-folder's `CLAUDE.md`, not its `AGENTS.md`. That is why every `AGENTS.md` has a `CLAUDE.md` beside it,
-a symlink to it.
+folder's `CLAUDE.md`, not its `AGENTS.md`. That is why every `AGENTS.md` gets a `CLAUDE.md` beside
+it, a symlink to it.
 
 ### AGENTS.md is the map, a skill is a task or a set of conventions
 
-Each folder with its own conventions has a short `AGENTS.md`: what each file is for, the formats
-more than one task needs, and which skill owns which file. It loads whenever the agent reads a
+Each folder with its own conventions has a short `AGENTS.md` in up to three sections:
+Description, Boundaries (what each file is for and which skill owns it) and Guidelines. It loads whenever the agent reads a
 file in that folder, so it stays short.
 
 A skill (`SKILL.md`) holds the steps for one kind of task, such as filing the todo inbox, and
 loads only when that task comes up. Its description names the situation, so a pasted list of
 chores triggers it without the skill being named. In the sample realm,
 [realms/life/AGENTS.md](../realms/life/AGENTS.md) says what `todo.md`, `now.md` and `done.md` are,
-and [xv-todo](../realms/life/.agents/skills/xv-todo/SKILL.md) says how to add, start and finish a
+and [xv-todo](../realms/life/skills/xv-todo/SKILL.md) says how to add, start and finish a
 row.
 
 Some skills are references instead: the conventions for writing one kind of file, loaded when
@@ -68,29 +71,34 @@ that file is being written. `xv-structure-tool` says how a tool folder is laid o
 skills are written, with a picture of what points to what. A `DESIGN.md` beside code holds its
 design and may cite a reference skill; nothing points back at an `AGENTS.md`.
 
-A project can have skills too, in its own `.agents/skills/`, for a task that only exists while
-the project does; they end with the project.
+A skill names who may use it: by default only the `AGENTS.md` of the folder that owns it, more
+with a `visibility` list. A project can have skills too, in its own `skills/`, for a task that
+only exists while the project does; they end with the project.
 
-### A general ability is a tool, registered by folder name
+### A general ability is a tool, found by folder name
 
-A tool is a folder in `tools/`. What it offers is found by folder name, with no config file:
+A tool is a folder in `tools/`, often its own repo included as a submodule. What it offers is
+found by folder name, with no config file:
 
-- `bin/<cmd>`: a command, linked into `~/.local/bin/`.
-- `skills/<name>/SKILL.md`: a global skill.
-- `mcp/<server>.json`: an MCP server, registered with each agent harness.
+- `bin/<cmd>`: a command, linked into `.agents/bin/`.
+- `skills/<name>/SKILL.md`: a skill, linked wherever an `AGENTS.md` depends on it. The root one
+  lists the tools' skills, so they work in every folder.
+- `mcp/<server>.json`: an MCP server, configured for each agent that depends on it.
 - `launchd/<label>.plist`: a macOS LaunchAgent.
 
-`tools/structure/install` walks every tool and links or registers these. It runs no tool's own
-scripts, and a second run with nothing to do prints `up to date`. Commands run from the repo, so an edit
-is live without a rebuild. A realm can make one of its own skills global by naming it in its
-`xiaoverse.toml`. [tools/structure/DESIGN.md](../tools/structure/DESIGN.md) has the full rules.
+`structure sync` handles the first three and writes only inside the repo;
+`tools/structure/bin/repo-install` runs it and adds the LaunchAgents and git hooks. Commands run
+from the repo, so an edit is live without a rebuild. The rules are in
+[agent-structure's DESIGN.md](../tools/agent-structure/DESIGN.md) and
+[the setup one](../tools/structure/DESIGN.md).
 
 ### Skills work in Claude Code, Codex, Antigravity and chat apps
 
-A realm's skills live in `.agents/skills/`, which Codex and Antigravity read, and
-`.claude/skills` is a symlink to it for Claude Code. Each `CLAUDE.md` is a symlink to the `AGENTS.md`
-beside it, so all three read the same file. `tools/structure/install` links each global skill
-into all three global skill folders. Skill names start with `xv-`, so typing `/xv` lists them.
+A skill is written once, in its owner's `skills/` folder. `structure sync` links it into
+`.agents/skills/`, which Codex and Antigravity read, and `.claude/skills` for Claude Code, in
+each folder that depends on it. Each `CLAUDE.md` is a link to the `AGENTS.md` beside it, so all
+three read the same file. The links are not in git, and only sessions started inside the repo see
+them. Skill names start with `xv-`, so typing `/xv` lists them.
 
 One difference remains: Codex and Antigravity do not load a subfolder's `AGENTS.md` on their
 own. The root `AGENTS.md` tells them to read it before working in a folder.
@@ -106,9 +114,9 @@ belongs to: the spec and the steps in one file, agreed in chat before it runs, w
 ticked as it is done and any decision made on the way written under it. The `xv-structure-plan`
 skill holds the format.
 
-`tools/structure/install` also turns on a pre-commit hook that runs `repo-checks`: every
-`AGENTS.md` has its `CLAUDE.md` symlink, markdown links point at files and headings that exist,
-and a realm or project can add its own check script in its `xiaoverse.toml`. A commit that breaks a rule fails, whichever agent made it, and the
+A pre-commit hook runs `repo-checks`: the `AGENTS.md` files and skills only depend on what they
+may, markdown links point at files and headings that exist, and a tool with code in this repo
+passes its own `make lint`. A commit that breaks a rule fails, whichever agent made it, and the
 `xv-structure-check` skill says how to fix it or add a check.
 
 ### Only text goes in the repo

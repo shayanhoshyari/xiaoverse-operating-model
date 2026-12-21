@@ -3,7 +3,7 @@ name: xv-tennis-inbox
 description: File tennis cues captured from the phone into realms/tennis/notes.md. Use when the user asks to file or clear the tennis inbox, or says they jotted tennis notes on the phone.
 ---
 
-Paths are relative to `realms/`, four folders up from this file.
+Paths are relative to `realms/`.
 
 The cues are in `life/now.md`, under `## Other inbox`, in the `### Tennis` subheading: its lines
 up to the next heading. This skill touches only those lines; the rest of `now.md`, including

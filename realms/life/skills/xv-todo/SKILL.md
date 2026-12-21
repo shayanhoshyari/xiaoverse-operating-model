@@ -3,7 +3,7 @@ name: xv-todo
 description: Keep the household and house todo in realms/life. Use when the user adds a todo or pastes a list of things to do, asks to file or clear the now.md Todo inbox, says they started something or gives a progress update, says something got done, asks what's due or overdue, or asks for a sweep of the list.
 ---
 
-Paths are relative to the life realm root (`realms/life/`, three folders up from this file).
+Paths are relative to the life realm root, `realms/life/`.
 
 Run `git pull --rebase` before reading `now.md` or `todo.md`: the phone app commits its edits
 straight to the remote.
